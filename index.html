@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="نبتة صالحة — سلسلة تربوية متكاملة لمرحلة الطفولة (٤–١٠ سنوات): ٧ أجزاء، ٦٧٤ صفحة، ٢٢٦ درسًا في عشرة محاور. وقف مجاني، حمّل الأجزاء كاملة مباشرة من الموقع." />
+    <link rel="icon" href="data:," />
+    <title>نبتة صالحة — سلسلة تربوية لمرحلة الطفولة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f7f2e2;
+        --bg-soft: #efe7cf;
+        --surface: #fffdf4;
+        --surface-2: #f3ecd7;
+        --ink: #1f2d1c;
+        --ink-soft: #4c5a45;
+        --line: #ddd0ac;
+        --green: #175c36;
+        --green-deep: #0a3524;
+        --green-deep-2: #0d4530;
+        --green-bright: #2e7d4f;
+        --gold: #a87e14;
+        --gold-bright: #d9a92c;
+        --gold-soft: #f0dfae;
+        --shadow: 0 14px 34px rgba(23, 52, 32, .16);
+        --shadow-sm: 0 5px 16px rgba(23, 52, 32, .10);
+        --radius: 20px;
+        --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d9a92c' stroke-opacity='0.13' stroke-width='1.4'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e150e;
+          --bg-soft: #152115;
+          --surface: #1a261a;
+          --surface-2: #222f21;
+          --ink: #eef2e2;
+          --ink-soft: #b7c3a9;
+          --line: #36452f;
+          --green: #8fd0a6;
+          --green-bright: #57a773;
+          --gold: #e0aa4e;
+          --gold-soft: #3a2f16;
+          --shadow: 0 14px 34px rgba(0, 0, 0, .5);
+          --shadow-sm: 0 5px 16px rgba(0, 0, 0, .4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Tajawal", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.8;
+        font-size: 17px;
+      }
+      h1, h2, h3, .amiri { font-family: "Amiri", serif; }
+      img { max-width: 100%; display: block; }
+      a { color: var(--green); }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Nav ---------- */
+      header.site-nav {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 90%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-in { display: flex; align-items: center; gap: 14px; min-height: 68px; }
+      .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); font-family: "Amiri", serif; font-weight: 700; font-size: 1.5rem; }
+      .logo-tile {
+        background: #fff; border: 2px solid var(--gold-bright); border-radius: 14px;
+        padding: 3px; box-shadow: var(--shadow-sm); flex: none; line-height: 0;
+      }
+      .logo-tile img { border-radius: 10px; }
+      nav.links { display: flex; gap: 2px; margin-inline-start: auto; flex-wrap: wrap; align-items: center; }
+      nav.links a {
+        text-decoration: none; color: var(--ink-soft); font-weight: 700; font-size: .97rem;
+        padding: 10px 11px; border-radius: 10px; min-height: 42px; display: inline-flex; align-items: center;
+      }
+      nav.links a:hover { color: var(--green); background: var(--surface-2); }
+      .nav-cta { background: var(--green-deep); color: #fdf6da !important; padding: 10px 18px !important; border-radius: 999px; margin-inline-start: 6px; }
+      @media (prefers-color-scheme: dark) { .nav-cta { background: var(--green-bright); color: #0a2417 !important; } }
+      @media (max-width: 820px) { nav.links a:not(.nav-cta) { display: none; } }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--green-deep);
+        background-image: var(--star), radial-gradient(1100px 480px at 85% -10%, rgba(217, 169, 44, .20), transparent 60%), linear-gradient(160deg, var(--green-deep-2), var(--green-deep) 55%);
+        color: #f3eed8;
+        padding: 52px 0 58px;
+        border-bottom: 4px solid var(--gold-bright);
+      }
+      .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 44px; align-items: center; }
+      @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+      .hero-brand { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+      .hero-brand .logo-tile { border-radius: 20px; padding: 5px; border-width: 3px; }
+      .hero-brand .logo-tile img { border-radius: 15px; }
+      .hero h1 { font-size: clamp(2.7rem, 6vw, 4.3rem); line-height: 1.2; margin: 0; color: #fdf6da; }
+      .hero .verse { font-family: "Amiri", serif; color: var(--gold-bright); font-size: 1.15rem; margin: 2px 0 0; }
+      .hero .tagline { font-family: "Amiri", serif; font-size: clamp(1.3rem, 2.7vw, 1.7rem); color: #efe3b8; margin: 10px 0 12px; font-weight: 700; line-height: 1.6; }
+      .hero p.lede { font-size: 1.1rem; color: #d7dec2; margin: 0 0 20px; max-width: 34em; }
+      .waqf-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(217, 169, 44, .16); color: #f5e3ac;
+        border: 1px dashed var(--gold-bright); border-radius: 999px;
+        padding: 6px 16px; font-weight: 700; font-size: .95rem; margin-bottom: 20px;
+      }
+      .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+        font-weight: 800; padding: 13px 26px; border-radius: 999px; min-height: 50px;
+        font-size: 1.02rem; transition: transform .15s ease, box-shadow .15s ease;
+      }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-gold { background: linear-gradient(180deg, #e9bc45, #c1901d); color: #2e2103; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+      .btn-primary { background: var(--green-deep); color: #fdf6da; box-shadow: var(--shadow-sm); }
+      @media (prefers-color-scheme: dark) { .btn-primary { background: var(--green-bright); color: #0a2417; } }
+      .btn-outline-light { border: 2px solid rgba(245, 227, 172, .65); color: #f5e3ac; background: transparent; }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 580px; }
+      @media (max-width: 520px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+      .stat { background: rgba(255, 253, 244, .07); border: 1px solid rgba(217, 169, 44, .35); border-radius: 14px; padding: 10px 8px; text-align: center; }
+      .stat b { display: block; font-family: "Amiri", serif; font-size: 1.75rem; line-height: 1.2; color: var(--gold-bright); }
+      .stat span { font-size: .85rem; color: #d7dec2; font-weight: 700; }
+      .hero-fig { position: relative; }
+      .hero-img {
+        border-radius: 26px; overflow: hidden;
+        border: 5px solid var(--gold-bright);
+        outline: 2px solid rgba(217, 169, 44, .35); outline-offset: 7px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, .45);
+      }
+      .hero-img img { width: 100%; height: auto; }
+      .hero-chip {
+        position: absolute; bottom: -16px; inset-inline-start: 22px;
+        background: #fffdf4; color: #0a3524; border-radius: 14px; box-shadow: var(--shadow);
+        padding: 9px 18px; font-weight: 800; font-size: .98rem; display: flex; align-items: center; gap: 9px;
+      }
+      .hero-chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green-bright); flex: none; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 58px 0; }
+      section.tint { background: var(--bg-soft); }
+      section.deep {
+        background: var(--green-deep);
+        background-image: var(--star), linear-gradient(160deg, var(--green-deep-2), var(--green-deep) 60%);
+        color: #f2efdd;
+      }
+      section.deep h2, section.deep h3 { color: #fdf6da; }
+      section.deep p { color: #cfd8bd; }
+      .sec-head { max-width: 760px; margin-bottom: 34px; }
+      .sec-head h2 { font-size: clamp(1.95rem, 4vw, 2.65rem); margin: 0 0 8px; line-height: 1.4; color: var(--green-deep); }
+      @media (prefers-color-scheme: dark) { .sec-head h2 { color: var(--ink); } }
+      section.deep .sec-head h2 { color: #fdf6da; }
+      .sec-head p { color: var(--ink-soft); margin: 0; font-size: 1.06rem; }
+      section.deep .sec-head p { color: #cfd8bd; }
+      .sec-head .rule { width: 74px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--gold-bright), var(--green-bright)); margin-bottom: 16px; }
+
+      /* ---------- Journey ---------- */
+      .journey { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+      @media (max-width: 980px) { .journey { grid-template-columns: repeat(4, 1fr); } }
+      @media (max-width: 560px) { .journey { grid-template-columns: repeat(2, 1fr); } }
+      .jstep { text-decoration: none; color: var(--ink); text-align: center; }
+      .jstep img { border-radius: 14px; border: 3px solid var(--surface); box-shadow: var(--shadow-sm); aspect-ratio: 800 / 1131; object-fit: cover; width: 100%; transition: transform .18s ease; }
+      .jstep:hover img { transform: translateY(-5px); }
+      .jstep b { display: block; margin-top: 9px; font-size: .95rem; line-height: 1.5; }
+      .jstep span { font-size: .83rem; color: var(--ink-soft); font-weight: 700; }
+
+      /* ---------- Age finder ---------- */
+      .finder { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+      .finder h3 { margin: 0 0 6px; font-size: 1.55rem; }
+      .finder p { margin: 0 0 16px; color: var(--ink-soft); }
+      .ages { display: flex; gap: 10px; flex-wrap: wrap; }
+      .age-btn {
+        font-family: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer;
+        min-width: 64px; min-height: 52px; padding: 8px 14px;
+        border-radius: 14px; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink);
+      }
+      .age-btn small { display: block; font-size: .72rem; font-weight: 700; color: var(--ink-soft); }
+      .age-btn[aria-pressed="true"] { border-color: var(--gold-bright); background: var(--green-deep); color: #fdf6da; }
+      .age-btn[aria-pressed="true"] small { color: #cfd8bd; }
+      @media (prefers-color-scheme: dark) { .age-btn[aria-pressed="true"] { background: var(--green-bright); color: #0a2417; } .age-btn[aria-pressed="true"] small { color: #0a2417; } }
+      .finder-result { margin-top: 18px; font-size: 1.05rem; min-height: 1.8em; }
+      .finder-result a { font-weight: 800; }
+
+      /* ---------- Books ---------- */
+      .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(308px, 1fr)); gap: 24px; }
+      .book {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
+        transition: outline-color .2s ease, transform .18s ease;
+      }
+      .book:hover { transform: translateY(-4px); }
+      .book.highlight { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
+      .book-cover { position: relative; }
+      .book-cover img { width: 100%; aspect-ratio: 800 / 1131; object-fit: cover; }
+      .book-age {
+        position: absolute; top: 12px; inset-inline-start: 12px;
+        color: #fff; font-weight: 900; font-size: .9rem; padding: 4px 14px; border-radius: 999px;
+        box-shadow: 0 4px 12px rgba(0,0,0,.3); border: 1.5px solid rgba(255,255,255,.55);
+      }
+      .book-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+      .book-body h3 { margin: 0; font-size: 1.42rem; line-height: 1.45; }
+      .book-body h3 .sub { color: var(--gold); }
+      .book-body p { margin: 0; color: var(--ink-soft); font-size: .99rem; }
+      .inside { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 6px; font-size: .95rem; }
+      .inside li { display: flex; gap: 8px; align-items: baseline; }
+      .inside li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--gold-bright); transform: rotate(45deg); flex: none; position: relative; top: -1px; }
+      .inside b { color: var(--green); white-space: nowrap; }
+      .book-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+      .chip { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 700; color: var(--ink-soft); }
+      .book-actions { margin-top: auto; display: flex; gap: 10px; align-items: center; }
+      .book-actions .btn { flex: 1; padding-inline: 10px; }
+      .read-link { font-weight: 800; font-size: .95rem; white-space: nowrap; }
+      .dl-note { margin-top: 24px; color: var(--ink-soft); font-size: .98rem; background: var(--surface); border: 1px dashed var(--gold); border-radius: 14px; padding: 14px 18px; }
+
+      /* ---------- Axes ---------- */
+      .axes { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+      .axis { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+      .axis h3 { margin: 0 0 6px; font-size: 1.35rem; display: flex; align-items: center; gap: 10px; }
+      .axis h3 .num {
+        font-family: "Tajawal", sans-serif; font-size: .85rem; font-weight: 900;
+        background: var(--green-deep); color: #fdf6da; width: 30px; height: 30px; flex: none;
+        display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+      }
+      @media (prefers-color-scheme: dark) { .axis h3 .num { background: var(--green-bright); color: #0a2417; } }
+      .axis p { margin: 0 0 10px; color: var(--ink-soft); font-size: .98rem; }
+      .axis .tip { background: var(--gold-soft); border-radius: 12px; padding: 10px 14px; font-size: .95rem; color: var(--ink); }
+      .axis .tip b { color: var(--gold); }
+
+      /* ---------- Method / session ---------- */
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: center; }
+      @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
+      .split figure { margin: 0; }
+      .split img { border-radius: 22px; box-shadow: var(--shadow); border: 5px solid var(--surface); width: 100%; }
+      .badges3 { display: grid; gap: 10px; margin-bottom: 18px; }
+      .badge3 { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+      .badge3 .swatch { width: 20px; height: 20px; border-radius: 6px; flex: none; margin-top: 5px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+      .badge3 b { display: block; }
+      .badge3 span { color: var(--ink-soft); font-size: .95rem; }
+      .tool-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .tool-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 16px; display: flex; gap: 12px; align-items: baseline; }
+      .tool-list li b { color: var(--green); white-space: nowrap; }
+      .tool-list li span { color: var(--ink-soft); font-size: .96rem; }
+
+      /* ---------- Steps / rules ---------- */
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .step .n { font-family: "Amiri", serif; font-size: 2.2rem; color: var(--gold); line-height: 1; }
+      .step h3 { margin: 6px 0 6px; font-size: 1.3rem; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: .97rem; }
+      .session-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 8px; }
+      .sstep { background: rgba(255,253,244,.06); border: 1px solid rgba(217,169,44,.35); border-radius: var(--radius); padding: 22px; }
+      .sstep .time { font-family: "Amiri", serif; font-size: 2rem; color: var(--gold-bright); line-height: 1.1; }
+      .sstep h3 { margin: 4px 0 6px; font-size: 1.3rem; }
+      .sstep p { margin: 0; font-size: .97rem; }
+
+      /* ---------- Teen / FAQ / footer ---------- */
+      .teen { border: 2px dashed var(--gold); border-radius: var(--radius); padding: 32px 26px; text-align: center; background: var(--surface); }
+      .teen h3 { font-size: 1.85rem; margin: 0 0 8px; }
+      .teen p { color: var(--ink-soft); margin: 0 auto; max-width: 42em; }
+      .soon { display: inline-block; background: linear-gradient(180deg, #e9bc45, #c1901d); color: #2e2103; font-weight: 900; border-radius: 999px; padding: 4px 18px; margin-bottom: 12px; font-size: .9rem; }
+      details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; }
+      details.faq summary { cursor: pointer; font-weight: 800; padding: 16px 20px; min-height: 52px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; font-size: 1.4rem; color: var(--gold); font-weight: 900; }
+      details.faq[open] summary::after { content: "−"; }
+      details.faq .a { padding: 0 20px 18px; color: var(--ink-soft); }
+      footer { background: var(--green-deep); background-image: var(--star); color: #dfe6cf; padding: 46px 0 30px; border-top: 4px solid var(--gold-bright); }
+      footer .cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; }
+      @media (max-width: 700px) { footer .cols { grid-template-columns: 1fr; } }
+      footer h3 { color: #fdf6da; font-size: 1.55rem; margin: 0 0 8px; }
+      footer a { color: #f0dfae; font-weight: 700; }
+      footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+      footer .fine { border-top: 1px solid rgba(255,255,255,.18); margin-top: 28px; padding-top: 16px; font-size: .92rem; color: #b9c4ac; text-align: center; }
+      .foot-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover, .book:hover, .jstep:hover img { transform: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#top" aria-label="نبتة صالحة — الرئيسية">
+          <span class="logo-tile"><img src="assets/logo.jpg" alt="شعار سلسلة نبتة صالحة: درع النجمة الثمانية الذهبي وفيه مصحف مفتوح تنبت منه نبتة خضراء" width="40" height="40" /></span>
+          نبتة صالحة
+        </a>
+        <nav class="links" aria-label="أقسام الموقع">
+          <a href="#books">الأجزاء</a>
+          <a href="#axes">المحاور</a>
+          <a href="#method">منهج الجلسة</a>
+          <a href="#start">كيف تبدأ؟</a>
+          <a href="#faq">أسئلة شائعة</a>
+          <a class="nav-cta" href="#books">حمّل السلسلة</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ===== Hero ===== -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="hero-brand">
+              <span class="logo-tile"><img src="assets/logo.jpg" alt="" width="104" height="104" /></span>
+              <div>
+                <h1>نبتة صالحة</h1>
+                <p class="verse">﴿وَأَنبَتَهَا نَبَاتًا حَسَنًا﴾</p>
+              </div>
+            </div>
+            <p class="tagline">سلسلة تربوية متكاملة لغرس الإيمان والأخلاق في طفلك، من عمر ٤ إلى ١٠ سنوات</p>
+            <span class="waqf-badge">وقف مجاني لوجه الله — يجوز نشره وطباعته وتداوله في كل مكان</span>
+            <p class="lede">
+              منهج متدرّج جاهز للتطبيق في البيت والمدرسة وحلقات التحفيظ: سبعة أجزاء تنمو مع طفلك
+              من البذرة إلى الشجرة الطيبة، كلٌّ منها مبني على عشرة محاور تجمع القرآن والعقيدة وقصص
+              الأنبياء والسيرة والأخلاق والعبادات، بلوحات ملوّنة جاهزة وألعاب وأنشطة تجعل الجلسة
+              اليومية ربع ساعة من المتعة والحب والاحتضان.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-gold" href="#books">تصفّح الأجزاء السبعة وحمّلها</a>
+              <a class="btn btn-outline-light" href="#finder-box">ما الجزء المناسب لطفلك؟</a>
+            </div>
+            <div class="stats" aria-label="السلسلة في أرقام">
+              <div class="stat"><b>٧</b><span>أجزاء كاملة</span></div>
+              <div class="stat"><b>٦٧٤</b><span>صفحة</span></div>
+              <div class="stat"><b>٢٢٦</b><span>درسًا</span></div>
+              <div class="stat"><b>١٠</b><span>محاور في كل جزء</span></div>
+            </div>
+          </div>
+          <div class="hero-fig">
+            <div class="hero-img">
+              <img src="assets/hero-family.webp" alt="رسم قصصي دافئ: أب وأم يجلسان مع ابنهما وابنتهما في حديقة حول كتاب مفتوح تنبت من صفحاته نبتة خضراء مضيئة، وخلفهم مسجد بقبة خضراء" width="1920" height="1280" />
+            </div>
+            <div class="hero-chip"><span class="dot"></span>للأب والأم معًا… الغرس عمل الأسرة كلها</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Journey ===== -->
+      <section style="padding-bottom: 8px;">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="rule"></div>
+            <h2>رحلة النبتة… من البذرة إلى الشجرة الطيبة</h2>
+            <p>كل جزء محطة في نموّ طفلك: يبدأ بذرةَ نورٍ في الرابعة، ويختم شجرةً طيبةً مباركة في العاشرة. اضغط أي غلاف للانتقال إلى جزئه.</p>
+          </div>
+          <div class="journey">
+            <a class="jstep" href="#part-1"><img src="assets/cover-1.jpg" alt="غلاف الجزء الأول: بذرة النور ونبتة الفطرة" width="800" height="1131" loading="lazy" /><b>بذرة النور ونبتة الفطرة</b><span>الجزء الأول • ٤ سنوات</span></a>
+            <a class="jstep" href="#part-2"><img src="assets/cover-2.jpg" alt="غلاف الجزء الثاني: جذور راسخة في الإيمان" width="800" height="1131" loading="lazy" /><b>جذور راسخة في الإيمان</b><span>الجزء الثاني • ٥ سنوات</span></a>
+            <a class="jstep" href="#part-3"><img src="assets/cover-3.jpg" alt="غلاف الجزء الثالث: ساق قوية بالأخلاق" width="800" height="1131" loading="lazy" /><b>ساق قوية بالأخلاق</b><span>الجزء الثالث • ٦ سنوات</span></a>
+            <a class="jstep" href="#part-4"><img src="assets/cover-4.jpg" alt="غلاف الجزء الرابع: فروع باسقة بالعبادة" width="800" height="1131" loading="lazy" /><b>فروع باسقة بالعبادة</b><span>الجزء الرابع • ٧ سنوات</span></a>
+            <a class="jstep" href="#part-5"><img src="assets/cover-5.jpg" alt="غلاف الجزء الخامس: أوراق وارفة بالعلم" width="800" height="1131" loading="lazy" /><b>أوراق وارفة بالعلم</b><span>الجزء الخامس • ٨ سنوات</span></a>
+            <a class="jstep" href="#part-6"><img src="assets/cover-6.jpg" alt="غلاف الجزء السادس: ثمار يانعة بالقدوة" width="800" height="1131" loading="lazy" /><b>ثمار يانعة بالقدوة</b><span>الجزء السادس • ٩ سنوات</span></a>
+            <a class="jstep" href="#part-7"><img src="assets/cover-7.jpg" alt="غلاف الجزء السابع: شجرة طيبة ومباركة" width="800" height="1131" loading="lazy" /><b>شجرة طيبة ومباركة</b><span>الجزء السابع • ١٠ سنوات</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Age finder ===== -->
+      <section style="padding-top: 30px;">
+        <div class="wrap">
+          <div class="finder" id="finder-box">
+            <h3>ما عمر طفلك؟</h3>
+            <p>اختر العمر وسنرشدك إلى الجزء المناسب للبدء — كل جزء مصمم لعام كامل يناسب مرحلته العمرية والعقلية، للبنين والبنات.</p>
+            <div class="ages" role="group" aria-label="اختيار عمر الطفل">
+              <button class="age-btn" data-part="1" data-age="٤">٤<small>سنوات</small></button>
+              <button class="age-btn" data-part="2" data-age="٥">٥<small>سنوات</small></button>
+              <button class="age-btn" data-part="3" data-age="٦">٦<small>سنوات</small></button>
+              <button class="age-btn" data-part="4" data-age="٧">٧<small>سنوات</small></button>
+              <button class="age-btn" data-part="5" data-age="٨">٨<small>سنوات</small></button>
+              <button class="age-btn" data-part="6" data-age="٩">٩<small>سنوات</small></button>
+              <button class="age-btn" data-part="7" data-age="١٠">١٠<small>سنوات</small></button>
+            </div>
+            <p class="finder-result" id="finderResult" aria-live="polite">اختر عمر طفلك لعرض الجزء المناسب.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Books ===== -->
+      <section id="books" class="tint">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="rule"></div>
+            <h2>الأجزاء السبعة — مرحلة الطفولة كاملة</h2>
+            <p>جزء لكل عام، من الرابعة حتى العاشرة، بأغلفتها المعتمدة كما صدرت. كل جزء قائم بذاته لمن يبدأ من عمر طفله، ومتسلسل مع ما قبله لمن يسير مع السلسلة من أولها. التحميل مباشر من هذا الموقع: اضغط الزر فيبدأ تنزيل ملف الجزء كاملًا بصيغة PDF.</p>
+          </div>
+          <div class="books">
+            <article class="book" id="part-1">
+              <div class="book-cover">
+                <img src="assets/cover-1.jpg" alt="غلاف الجزء الأول من سلسلة نبتة صالحة: طفل وطفلة يسقيان نبتة صغيرة في حديقة البيت" width="800" height="1131" loading="lazy" />
+                <span class="book-age" style="background:#3f7d3a;">عمر ٤ سنوات</span>
+              </div>
+              <div class="book-body">
+                <h3>الجزء الأول: <span class="sub">بذرة النور ونبتة الفطرة</span></h3>
+                <p>حجر الأساس: يغرس محبة الله ورسوله ﷺ والعادات الفطرية السليمة بالقصة المتصلة والحوار واللعب الحسي، دون إثقال نظري على عقل الصغير.</p>
+                <ul class="inside">
+                  <li><b>في القرآن:</b><span>الفاتحة، الإخلاص، المعوذتان، الكوثر، وأوائل سورة العلق</span></li>
+                  <li><b>من الأنبياء:</b><span>آدم ونوح وإبراهيم عليهم السلام</span></li>
+                  <li><b>ويمتاز بـ:</b><span>أول وضوء وصلاة بجوار أبيه وأمه، وتربية وقائية: جسدي أمانة واللمسة الآمنة ودائرة الأمان الأسري</span></li>
+                </ul>
+                <div class="book-meta"><span class="chip">٧٥ صفحة</span><span class="chip">٣٤ درسًا</span><span class="chip">١٠ محاور</span></div>
+                <div class="book-actions">
+                  <a class="btn btn-primary" href="assets/part-1.pdf" download="نبتة صالحة - الجزء الأول - 4 سنوات.pdf">تحميل الجزء الأول</a>
+                  <a class="read-link" href="assets/part-1.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="book" id="part-2">
+              <div class="book-cover">
+                <img src="assets/cover-2.jpg" alt="غلاف الجزء الثاني من سلسلة نبتة صالحة: طفل وطفلة يسقيان شتلة خضراء تظهر جذورها الذهبية في التربة، وخلفهما الكعبة وقبة الصخرة" width="800" height="1131" loading="lazy" />
+                <span class="book-age" style="background:#1e7a4f;">عمر ٥ سنوات</span>
+              </div>
+              <div class="book-body">
+                <h3>الجزء الثاني: <span class="sub">جذور راسخة في الإيمان</span></h3>
+                <p>تتعمق الجذور: شتلة خضراء فتية يسقيها الطفلان معًا وتظهر جذورها الذهبية راسخة في التربة، في فناء الأسرة وقت الشروق مع طيف الكعبة المشرفة في الأفق.</p>
+                <ul class="inside">
+                  <li><b>في القرآن:</b><span>العصر، النصر، قريش، الفيل، والماعون</span></li>
+                  <li><b>من الأنبياء:</b><span>هود وصالح وإسماعيل عليهم السلام — زمزم وبناء الكعبة</span></li>
+                  <li><b>من السيرة:</b><span>شباب الصادق الأمين ﷺ وحلف الفضول وحكمة وضع الحجر الأسود</span></li>
+                </ul>
+                <div class="book-meta"><span class="chip">٧٢ صفحة</span><span class="chip">٣٢ درسًا</span><span class="chip">١٠ محاور</span></div>
+                <div class="book-actions">
+                  <a class="btn btn-primary" href="assets/part-2.pdf" download="نبتة صالحة - الجزء الثاني - 5 سنوات.pdf">تحميل الجزء الثاني</a>
+                  <a class="read-link" href="assets/part-2.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="book" id="part-3">
+              <div class="book-cover">
+                <img src="assets/cover-3.jpg" alt="غلاف الجزء الثالث من سلسلة نبتة صالحة: طفل وطفلة بملابس المدرسة يقفان بجوار شجرة فتية قوية الساق في فناء مدرسة" width="800" height="1131" loading="lazy" />
+                <span class="book-age" style="background:#2b6cb0;">عمر ٦ سنوات</span>
+              </div>
+              <div class="book-body">
+                <h3>الجزء الثالث: <span class="sub">ساق قوية بالأخلاق</span></h3>
+                <p>مع دخول المدرسة يشتد عود النبتة: شجرة فتية قوية الساق وسط فناء المدرسة المشرق، ومحضن جديد لبناء الصداقة والأخلاق مع الأقران والطيور.</p>
+                <ul class="inside">
+                  <li><b>في القرآن:</b><span>الضحى، الشرح، والهمزة بتدبر يناسب العمر</span></li>
+                  <li><b>من الأنبياء:</b><span>يوسف عليه السلام بأحداثه المتسلسلة، وأيوب عليه السلام ولوحة الصبر والشفاء</span></li>
+                  <li><b>من السيرة:</b><span>الهجرة الأولى، وآداب المدرسة والصداقة</span></li>
+                </ul>
+                <div class="book-meta"><span class="chip">٩٤ صفحة</span><span class="chip">٣٢ درسًا</span><span class="chip">١٠ محاور</span></div>
+                <div class="book-actions">
+                  <a class="btn btn-primary" href="assets/part-3.pdf" download="نبتة صالحة - الجزء الثالث - 6 سنوات.pdf">تحميل الجزء الثالث</a>
+                  <a class="read-link" href="assets/part-3.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="book" id="part-4">
+              <div class="book-cover">
+                <img src="assets/cover-4.jpg" alt="غلاف الجزء الرابع من سلسلة نبتة صالحة: طفلة بإسدال صلاة طفولي وطفل يقفان على سجادتي صلاة في شرفة تطل على حديقة ومئذنة" width="800" height="1131" loading="lazy" />
+                <span class="book-age" style="background:#c2621b;">عمر ٧ سنوات</span>
+              </div>
+              <div class="book-body">
+                <h3>الجزء الرابع: <span class="sub">فروع باسقة بالعبادة</span></h3>
+                <p>سنّ التمييز وبداية الأمر بالصلاة: يقف الطفلان على سجادتي الصلاة في الشرفة الصباحية المطلة على الحديقة والمئذنة، وتبدأ الطفلة إسدال الصلاة الطفولي المبهج.</p>
+                <ul class="inside">
+                  <li><b>في القرآن:</b><span>سور كاملة: الأعلى، الغاشية، الفجر، البلد، الشمس، الليل، والبينة</span></li>
+                  <li><b>من السيرة:</b><span>رحلة الطائف ورحمة النبي ﷺ العظمى</span></li>
+                  <li><b>ويمتاز بـ:</b><span>فقه الصلاة والعبادات خطوة بخطوة في السن التي يُؤمر فيها الصغير بالصلاة</span></li>
+                </ul>
+                <div class="book-meta"><span class="chip">٩٥ صفحة</span><span class="chip">١٠ محاور</span><span class="chip">فقه الصلاة</span></div>
+                <div class="book-actions">
+                  <a class="btn btn-primary" href="assets/part-4.pdf" download="نبتة صالحة - الجزء الرابع - 7 سنوات.pdf">تحميل الجزء الرابع</a>
+                  <a class="read-link" href="assets/part-4.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="book" id="part-5">
+              <div class="book-cover">
+                <img src="assets/cover-5.jpg" alt="غلاف الجزء الخامس من سلسلة نبتة صالحة: طفلة بحجاب طفولي لطيف وطفل يدرسان بالمكبرة والمصحف على طاولة تحت شجرة عظيمة وارفة الأوراق" width="800" height="1131" loading="lazy" />
+                <span class="book-age" style="background:#0e6655;">عمر ٨ سنوات</span>
+              </div>
+              <div class="book-body">
+                <h3>الجزء الخامس: <span class="sub">أوراق وارفة بالعلم</span></h3>
+                <p>حديقة المكتبة العلمية الإسلامية: شجرة عظيمة كثيفة الأوراق الوارفة، وتحت ظلها طاولة التفكر عليها المصحف والعدسة المكبرة والإسطرلاب — علمٌ يُتدبَّر ويُبحَث.</p>
+                <ul class="inside">
+                  <li><b>في القرآن:</b><span>تدبر مقاطع جزء عمّ: النبأ بدلائل القدرة الكونية، النازعات، والطارق</span></li>
+                  <li><b>من القدوات:</b><span>قدوات الصحابة، وقصة أنس رضي الله عنه مع الأمانة</span></li>
+                  <li><b>ويمتاز بـ:</b><span>مساحة أوسع للحوار وأسئلة الطفل، وتنمية حب البحث والاكتشاف</span></li>
+                </ul>
+                <div class="book-meta"><span class="chip">١١٢ صفحة</span><span class="chip">١٠ محاور</span><span class="chip">تدبر جزء عمّ</span></div>
+                <div class="book-actions">
+                  <a class="btn btn-primary" href="assets/part-5.pdf" download="نبتة صالحة - الجزء الخامس - 8 سنوات.pdf">تحميل الجزء الخامس</a>
+                  <a class="read-link" href="assets/part-5.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="book" id="part-6">
+              <div class="book-cover">
+                <img src="assets/cover-6.jpg" alt="غلاف الجزء السادس من سلسلة نبتة صالحة: طفل وطفلة يقطفان ثمرة ذهبية مضيئة من شجرة مثمرة، وبجوارهما ميزان العدل وقبة الصخرة" width="800" height="1131" loading="lazy" />
+                <span class="book-age" style="background:#6b3fa0;">عمر ٩ سنوات</span>
+              </div>
+              <div class="book-body">
+                <h3>الجزء السادس: <span class="sub">ثمار يانعة بالقدوة</span></h3>
+                <p>بستان القيم والقدوة: شجرة مثمرة يقطف منها الطفلان معًا ثمرة ذهبية مضيئة، وميزان العدل الذهبي على اليسار وقبة الصخرة المشرفة في الأفق.</p>
+                <ul class="inside">
+                  <li><b>في القرآن:</b><span>مقاطع وآيات محورية من سور جزء تبارك: الملك، القلم، المعارج، نوح، المزمل، والإنسان</span></li>
+                  <li><b>من القيم:</b><span>شرف العلم وعظمة الخلق النبوي في سورة القلم، ودستور المصلّين في المعارج</span></li>
+                  <li><b>ويمتاز بـ:</b><span>الانتقال من التلقّي إلى القدوة والمشاركة وتحمل المسؤولية</span></li>
+                </ul>
+                <div class="book-meta"><span class="chip">١١٤ صفحة</span><span class="chip">١٠ محاور</span><span class="chip">جزء تبارك</span></div>
+                <div class="book-actions">
+                  <a class="btn btn-primary" href="assets/part-6.pdf" download="نبتة صالحة - الجزء السادس - 9 سنوات.pdf">تحميل الجزء السادس</a>
+                  <a class="read-link" href="assets/part-6.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="book" id="part-7">
+              <div class="book-cover">
+                <img src="assets/cover-7.jpg" alt="غلاف الجزء السابع من سلسلة نبتة صالحة: طفلة تحمل المصحف وطفل يحمل وثيقة تخرجه أمام شجرة طيبة مباركة مكتملة الثمار وقبة الصخرة" width="800" height="1131" loading="lazy" />
+                <span class="book-age" style="background:#14532d;">عمر ١٠ سنوات</span>
+              </div>
+              <div class="book-body">
+                <h3>الجزء السابع: <span class="sub">شجرة طيبة ومباركة</span></h3>
+                <p>ختام مرحلة الطفولة في حديقة التخرج المشرقة: شجرة طيبة مباركة مكتملة الثمار تعانق السماء، والطفلة تحمل المصحف والطفل يحمل وثيقة تخرجه بفخر.</p>
+                <ul class="inside">
+                  <li><b>في القرآن:</b><span>مقاطع جزء «قد سمع»: الحشر، الصف، الجمعة، المنافقون، التغابن، والمجادلة، مع خواتيم سورة البقرة</span></li>
+                  <li><b>من القيم:</b><span>مطابقة القول للعمل، وصدق الباطن، والإيمان بالقدر</span></li>
+                  <li><b>ويمتاز بـ:</b><span>حصاد سبع سنوات من الغرس، واستعداد واثق لمرحلة المراهقة</span></li>
+                </ul>
+                <div class="book-meta"><span class="chip">١١٢ صفحة</span><span class="chip">١٠ محاور</span><span class="chip">ختام مرحلة الطفولة</span></div>
+                <div class="book-actions">
+                  <a class="btn btn-primary" href="assets/part-7.pdf" download="نبتة صالحة - الجزء السابع - 10 سنوات.pdf">تحميل الجزء السابع</a>
+                  <a class="read-link" href="assets/part-7.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <p class="dl-note">
+            جميع الملفات بصيغة PDF وبنسختها الأصلية المعتمدة دون أي تعديل، ومجموع صفحاتها ٦٧٤ صفحة.
+            يمكنك قراءتها على الجهاز مباشرة أو طباعتها كاملة أو درسًا درسًا — وشارك الموقع مع من تحب، فالنشر نفسه صدقة جارية.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== Axes ===== -->
+      <section id="axes">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="rule"></div>
+            <h2>المحاور العشرة في كل جزء</h2>
+            <p>بنية واحدة ثابتة تتكرر في الأجزاء السبعة وتتعمق مع العمر، لبناء شخصية الطفل المسلم في أبعادها العشرة متكاملة، فلا ينشأ قويًا في جانب ومفلسًا في آخر. وتحت كل محور نصيحة عملية للمربي.</p>
+          </div>
+          <div class="axes">
+            <div class="axis">
+              <h3><span class="num">١</span>التربية القرآنية</h3>
+              <p>رحلة متدرجة في جزء عمّ ثم تبارك ثم «قد سمع»: من الفاتحة والمعوذتين في الرابعة إلى سور كاملة ومقاطع متدبَّرة في العاشرة، بمنهج الاختيار التدبري للآيات المحورية وربطها بحياة الطفل.</p>
+              <div class="tip"><b>نصيحة للمربي:</b> قليلٌ دائم خير من كثير منقطع — آيات قليلة كل يوم مع مراجعة لطيفة تثبت أكثر من جلسات طويلة متباعدة.</div>
+            </div>
+            <div class="axis">
+              <h3><span class="num">٢</span>العقيدة والإيمان</h3>
+              <p>تعريف الطفل بربه وأسمائه الحسنى وبالملائكة الكرام وأركان الإيمان، بالمحبة والتعظيم والأنس بمعية الله، لا بالتلقين الجاف — وتتعمق بالأدلة كلما كبر عقله.</p>
+              <div class="tip"><b>نصيحة للمربي:</b> اربط أسماء الله بمواقف يومية: «الله الرزاق رزقنا هذا الطعام»، فتتحول العقيدة إلى حياة يعيشها الطفل.</div>
+            </div>
+            <div class="axis">
+              <h3><span class="num">٣</span>قصص الأنبياء</h3>
+              <p>سير الأنبياء عليهم السلام متسلسلة عبر الأجزاء: آدم ونوح وإبراهيم، ثم هود وصالح وإسماعيل، ثم يوسف وأيوب… قصصًا متصلة تستخرج العبرة في الصبر والشجاعة والتوكل.</p>
+              <div class="tip"><b>نصيحة للمربي:</b> اختم القصة بسؤال واحد: «ما أكثر شيء أعجبك؟» واتركه يتكلم — الحوار يرسّخ أكثر من الوعظ.</div>
+            </div>
+            <div class="axis">
+              <h3><span class="num">٤</span>السيرة النبوية</h3>
+              <p>مواقف متدرجة من سيرة النبي ﷺ: من عام الفيل ومولد النور ونشأة الصادق الأمين، إلى الهجرة ورحلة الطائف ورحمته العظمى — سيرة يعيشها الطفل محطة محطة.</p>
+              <div class="tip"><b>نصيحة للمربي:</b> اربط موقف السيرة بموقف مشابه في يوم طفلك، فيرى النبي ﷺ قدوة قريبة لا قصة بعيدة.</div>
+            </div>
+            <div class="axis">
+              <h3><span class="num">٥</span>الصحابة والأقصى</h3>
+              <p>قدوات من الصحابة رضي الله عنهم — خديجة وبلال وأنس وغيرهم — مع غرس حب المسجد الأقصى والمساجد الثلاثة في قلب الطفل منذ الصغر بلوحات ملونة.</p>
+              <div class="tip"><b>نصيحة للمربي:</b> كن أنت القدوة الأولى؛ الطفل ينسخ ما يراه منك قبل ما يسمعه عن غيرك.</div>
+            </div>
+            <div class="axis">
+              <h3><span class="num">٦</span>الأخلاق الإسلامية</h3>
+              <p>الصدق وشكر النعمة وبر الوالدين والرحمة والمشاركة، تُبنى خلقًا خلقًا عبر قصص أبطال السلسلة ومواقف البيت اليومية وميزان السلوك.</p>
+              <div class="tip"><b>نصيحة للمربي:</b> امدح الخلق حين تراه بعينك فورًا وسمِّه باسمه: «أعجبني صدقك» — المدح المحدد يبني الخلق.</div>
+            </div>
+            <div class="axis">
+              <h3><span class="num">٧</span>الآداب والعبادات</h3>
+              <p>آداب الطعام والنوم والسلام والاستئذان، والوضوء والصلاة بالتدريج والمحبة، وصولًا إلى فقه الصلاة كاملًا في سن السابعة — عبادة تصير عادة محببة راسخة.</p>
+              <div class="tip"><b>نصيحة للمربي:</b> صلِّ بجواره وادعه بلطف، واجعل أول ارتباطه بالصلاة ذكرى دافئة لا ذكرى توبيخ.</div>
+            </div>
+            <div class="axis">
+              <h3><span class="num">٨</span>النفسية والوقائية</h3>
+              <p>فهم مشاعر الطفل ووصفة نبوية لإطفاء الغضب، وتربية وقائية رائدة: جسدي أمانة كرمها الله، واللمسة الآمنة، ودائرة الأمان الأسري، والحذر من الغرباء — بلغة مطمئنة تناسب كل عمر.</p>
+              <div class="tip"><b>نصيحة للمربي:</b> سمِّ المشاعر لطفلك: «أرى أنك حزين» — تسمية الشعور أول خطوة في إدارته وحمايته.</div>
+            </div>
+            <div class="axis">
+              <h3><span class="num">٩</span>الجسدية والدراسية</h3>
+              <p>العادات الصحية الأربع وطبق ألوان الصحة، مع التربية العقلية والدراسية: الإنصات وحب السؤال وتنظيم الأدوات والوقت وحب التعلم والتفوق.</p>
+              <div class="tip"><b>نصيحة للمربي:</b> حوّل العادة الصحية إلى لعبة وتحدٍّ مرح، وشاركه فيها بدل أن تأمره بها من بعيد.</div>
+            </div>
+            <div class="axis">
+              <h3><span class="num">١٠</span>الأسرية والفطرية</h3>
+              <p>التعاون الأسري وصلة الرحم وآداب الصداقة، وفطرة سوية وحياء جميل: اعتزاز الولد والبنت بفطرتهما وخصوصيتهما وآداب الاستئذان، بتدرج وقائي سليم لكل عمر.</p>
+              <div class="tip"><b>نصيحة للمربي:</b> اجعل لطفلك مهام حقيقية في خدمة البيت وزيارة الجد والجدة — الانتماء يُبنى بالمشاركة.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Method ===== -->
+      <section id="method" class="tint">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="rule"></div>
+            <h2>ليست كتبًا للقراءة… بل منهج يُمارَس بالشارات الثلاث</h2>
+            <p>الكتاب مرجع بيد المربي يشرح منه للطفل، ولهذا يعمل كل درس بنظام الشارات والألوان الإرشادية الثلاثة، حتى يعرف الأب والأم والمعلم في كل سطر: ما يقرؤه لنفسه، وما يحكيه لطفله، وما يلعبانه معًا.</p>
+          </div>
+          <div class="split">
+            <figure>
+              <img src="assets/family-session.webp" alt="رسم قصصي: أب يشير إلى كتاب مصور مفتوح ويحكي لأطفاله وبجوارهم أمهم، وعلى الطاولة بطاقات أنشطة ملونة ونبتة صغيرة في أصيص" width="1920" height="1280" loading="lazy" />
+            </figure>
+            <div>
+              <div class="badges3">
+                <div class="badge3"><span class="swatch" style="background:#2b6cb0;"></span><div><b>الأزرق — للمربي فقط</b><span>هدف الدرس ومدخل اللعب ومرجع العمر العقلي؛ تقرؤه لنفسك قبل الجلسة ولا يُقرأ على الطفل.</span></div></div>
+                <div class="badge3"><span class="swatch" style="background:#2e7d4f;"></span><div><b>الأخضر — يُشرح ويُحكى للطفل</b><span>الآيات والأحاديث والقصة المتصلة بلغة دافئة تلقيها على طفلك مباشرة.</span></div></div>
+                <div class="badge3"><span class="swatch" style="background:#e07b2a;"></span><div><b>البرتقالي والتركوازي — حوار ولعب تفاعلي</b><span>ميزان السلوك واللعبة الحركية أو الحسية والأنشودة الإشارية وحوار الأسرة، تطبقانه معًا.</span></div></div>
+              </div>
+              <ul class="tool-list">
+                <li><b>لوحات ملونة جاهزة</b><span>لوحات إيضاحية مكتملة الألوان للتوضيح البصري المشترك — دون أي قوالب تلوين.</span></li>
+                <li><b>مرجع نفسي لكل عمر</b><span>في أول كل جزء: خصائص العمر العقلي والانفعالي للبنين والبنات ومداخل اللعب الخمسة.</span></li>
+                <li><b>علاج المشكلات بالقصص</b><span>خريطة لعلاج المشكلات السلوكية الشائعة بأساليب تربوية غير عقابية.</span></li>
+                <li><b>توثيق موحّد</b><span>الآيات بتفسير السعدي وابن كثير، والأحاديث والقصص من الصحيحين والسنن المعتمدة.</span></li>
+                <li><b>شهادة إتمام</b><span>لحظة احتفال تليق بجهد الطفل عند ختام كل جزء.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Session steps ===== -->
+      <section class="deep">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>الجلسة اليومية الناجحة: ١٢–١٥ دقيقة من المتعة والحب والاحتضان</h2>
+            <p>ثلاث خطوات ثابتة في كل درس من دروس السلسلة، مصممة على مدى انتباه الطفل في كل عمر.</p>
+          </div>
+          <div class="session-steps">
+            <div class="sstep"><div class="time">دقيقتان</div><h3>١. التحضير السريع</h3><p>تقرأ شريط التحضير الأزرق لتستحضر هدف الدرس، وتجهّز وسيلة اللعب البسيطة.</p></div>
+            <div class="sstep"><div class="time">٧ دقائق</div><h3>٢. التلاوة والقصة المتصلة</h3><p>تتلو الآية أو الحديث في الإطار الأخضر وتشرح الكلمات بإشارات اليدين، ثم تحكي القصة بتعبيرات صوتية مشوقة.</p></div>
+            <div class="sstep"><div class="time">٥ دقائق</div><h3>٣. الميزان واللعبة والأنشودة</h3><p>تحاور طفلك في ميزان السلوك وتطبقان اللعبة التفاعلية والأنشودة الإشارية، مع المدح والتشجيع والاحتضان.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Four rules ===== -->
+      <section id="start">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="rule"></div>
+            <h2>القواعد الأربع لتقويم الأخطاء… دون صراخ أو عقاب قاسٍ</h2>
+            <p>منهج السلسلة في التعامل مع أخطاء الطفل اليومية، كما هو مقرر في مرجعها النفسي التربوي:</p>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="n">١</div><h3>البديل الإيجابي</h3><p>بدل النهي المجرد «لا تصرخ»، قل: «تحدّث بصوت هادئ جميل كصوت المؤذن لأسمعك فورًا» — أعطِه ما يفعله، لا ما يتركه فقط.</p></div>
+            <div class="step"><div class="n">٢</div><h3>عهد الأمان</h3><p>لعلاج الكذب الخيالي أو الدفاعي: امنحه الأمان التام إذا قال الحقيقة، وعلّمه إصلاح الخطأ بيده.</p></div>
+            <div class="step"><div class="n">٣</div><h3>التخيير الذكي</h3><p>لعلاج العناد: خيّره بين أمرين كلاهما صحيح — «هل ترتب المكعبات أولًا أم السيارات؟» — فيشعر بالاستقلالية وينفّذ.</p></div>
+            <div class="step"><div class="n">٤</div><h3>القدوة والاحتضان واللعب</h3><p>الطفل يتعلم بعينيه ما يفعله أبواه؛ فاجعل وقت الدرس والصلاة أسعد لحظات الدفء واللعب والاحتضان في يومه.</p></div>
+          </div>
+          <div class="sec-head" style="margin-top: 44px; margin-bottom: 20px;">
+            <h2 style="font-size: clamp(1.6rem, 3vw, 2rem);">وكيف تبدأ فعليًا؟</h2>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="n">١</div><h3>اختر الجزء المناسب</h3><p>حدّد الجزء بحسب عمر طفلك من قسم الأجزاء أعلاه — جزء لكل سنة من عمره.</p></div>
+            <div class="step"><div class="n">٢</div><h3>حمّل الملف من الموقع</h3><p>اضغط زر تحميل الجزء فيبدأ التنزيل مباشرة؛ والملفات وقف مجاني، اطبعها كاملة أو درسًا درسًا بحسب حاجتك.</p></div>
+            <div class="step"><div class="n">٣</div><h3>اقرأ المقدمات أولًا</h3><p>صفحات قليلة في أول كل جزء: تعريف بالمشروع ودليل الشارات الثلاث ومرجع العمر العقلي لطفلك.</p></div>
+            <div class="step"><div class="n">٤</div><h3>ابدأ جلسة قصيرة ثابتة</h3><p>ربع ساعة منتظمة كل يوم أو يومين بخطوات الجلسة الثلاث، وتابعوا التقدم حتى شهادة الإتمام.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Teen stage teaser ===== -->
+      <section class="tint">
+        <div class="wrap">
+          <div class="teen">
+            <span class="soon">قادمة قريبًا بإذن الله</span>
+            <h3>مرحلة المراهقة واليافعين (١١–١٨ سنة)</h3>
+            <p>«نبتة صالحة» لا تتوقف عند العاشرة؛ فمرحلة الطفولة التأسيسية هي الأساس الإيماني والفطري والوقائي الممهّد لمشروع المراهقة واليافعين، الجاري إعداده الآن ليكمل رحلة الغرس مع أبنائكم، وسيُضاف إلى هذا الموقع فور اكتماله. ابدأوا اليوم بمرحلة الطفولة، فهي الأساس الذي يُبنى عليه كل ما بعدها.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FAQ ===== -->
+      <section id="faq">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="rule"></div>
+            <h2>أسئلة شائعة</h2>
+          </div>
+          <details class="faq">
+            <summary>هل السلسلة مجانية فعلًا؟</summary>
+            <div class="a">نعم، السلسلة وقف لله تعالى وصدقة جارية؛ حقوق النشر والطباعة والتوزيع مكفولة ومتاحة للجميع، ويمكنك تحميلها واستخدامها وطباعتها ومشاركتها دون أي مقابل.</div>
+          </details>
+          <details class="faq">
+            <summary>كيف أحمّل الملفات؟</summary>
+            <div class="a">من أزرار «تحميل الجزء» في قسم الأجزاء أعلاه: اضغط زر الجزء المناسب لعمر طفلك فيبدأ تنزيل ملف الـ PDF كاملًا مباشرة من هذا الموقع إلى جهازك، وبجواره رابط «قراءة مباشرة» لتصفح الجزء دون تنزيل. كرر ذلك مع كل جزء تريده.</div>
+          </details>
+          <details class="faq">
+            <summary>هل يجوز لي طباعتها أو إعادة نشرها؟</summary>
+            <div class="a">نعم، مسموح بنشرها وطباعتها وتداولها في أي مكان وبأي وسيلة ورقية أو رقمية، فهي صدقة جارية عن كاتبها وكل من ينشرها أو يعلّمها أو يساهم في إيصالها للأسر والمربين.</div>
+          </details>
+          <details class="faq">
+            <summary>طفلي أكبر من ٤ سنوات، من أين أبدأ؟</summary>
+            <div class="a">ابدأ من الجزء الموافق لعمره الحالي؛ فكل جزء قائم بذاته ضمن بنية المحاور العشرة، ومصمم لعمره العقلي تحديدًا. وإن أردت التأسيس الكامل ووقتك يسمح، فالبدء من الجزء السابق لعمره خيار حسن.</div>
+          </details>
+          <details class="faq">
+            <summary>هل تصلح السلسلة للمدارس وحلقات التحفيظ؟</summary>
+            <div class="a">نعم، فهي كتاب مرجعي بيد المربي — أبًا أو أمًا أو معلمًا — بدليل للشارات الثلاث وخطوات للجلسة ولوحات ملونة جاهزة وشهادات إتمام، ما يجعلها صالحة للبيت والمدرسة والحلقة على السواء.</div>
+          </details>
+          <details class="faq">
+            <summary>هل ستتوفر مرحلة للمراهقين؟</summary>
+            <div class="a">نعم، مشروع المراهقة واليافعين (١١–١٨ سنة) قيد الإعداد وسيُضاف إلى هذا الموقع عند اكتماله، لتستكمل السلسلة رحلتها مع أبنائكم بعد مرحلة الطفولة.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===== Final CTA ===== -->
+      <section class="deep">
+        <div class="wrap" style="text-align:center;">
+          <span class="logo-tile" style="display:inline-block; border-radius:20px; padding:5px; margin-bottom:16px;"><img src="assets/logo.jpg" alt="" width="92" height="92" style="border-radius:15px;" /></span>
+          <h2 style="font-size: clamp(1.95rem, 4vw, 2.7rem); margin: 0 0 6px;">﴿كَشَجَرَةٍ طَيِّبَةٍ أَصْلُهَا ثَابِتٌ وَفَرْعُهَا فِي السَّمَاءِ﴾</h2>
+          <p style="max-width: 42em; margin: 0 auto 24px;">كل جلسة تجلسها مع طفلك غرسة تُسقى بالإيمان وتُثمر خلقًا وعلمًا. حمّل الجزء المناسب لعمر طفلك وابدأ الغرس اليوم، وشارك السلسلة مع أهلك وأصدقائك ومعلمي أبنائك — فمن نشرها أو علّمها فله الأجر والثواب الكامل.</p>
+          <a class="btn btn-gold" href="#books">تحميل الأجزاء السبعة</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <div class="foot-brand">
+              <span class="logo-tile"><img src="assets/logo.jpg" alt="" width="46" height="46" /></span>
+              <h3 style="margin:0;">نبتة صالحة</h3>
+            </div>
+            <p style="margin:0; max-width: 36em;">مشروع تربوي وقفي لنشر سلسلة «نبتة صالحة» لمرحلة الطفولة التأسيسية (٤–١٠ سنوات) للبنين والبنات: ٧ أجزاء، ٦٧٤ صفحة، ٢٢٦ درسًا في عشرة محاور. المحتوى وقف مجاني لجميع المسلمين، يجوز نشره وطباعته وتداوله دون قيد.</p>
+          </div>
+          <div>
+            <h3 style="font-size:1.25rem;">روابط سريعة</h3>
+            <ul>
+              <li><a href="#books">الأجزاء السبعة والتحميل</a></li>
+              <li><a href="#axes">المحاور العشرة</a></li>
+              <li><a href="#method">منهج الجلسة والشارات الثلاث</a></li>
+              <li><a href="#start">كيف تبدأ؟</a></li>
+              <li><a href="https://www.facebook.com/profile.php?id=61596740593864" target="_blank" rel="noopener">صفحة نبتة صالحة على فيسبوك</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="fine">«نبتة صالحة» — وقف لله تعالى وصدقة جارية. انشر تؤجر: شارك هذا الموقع وملفاته في كل مكان يصله صوتك.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var partNames = {
+          "1": "الأول: بذرة النور ونبتة الفطرة", "2": "الثاني: جذور راسخة في الإيمان",
+          "3": "الثالث: ساق قوية بالأخلاق", "4": "الرابع: فروع باسقة بالعبادة",
+          "5": "الخامس: أوراق وارفة بالعلم", "6": "السادس: ثمار يانعة بالقدوة",
+          "7": "السابع: شجرة طيبة ومباركة"
+        };
+        var result = document.getElementById("finderResult");
+        var buttons = document.querySelectorAll(".age-btn");
+        buttons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", "false");
+          btn.addEventListener("click", function () {
+            buttons.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+            btn.setAttribute("aria-pressed", "true");
+            var part = btn.getAttribute("data-part");
+            var age = btn.getAttribute("data-age");
+            result.innerHTML = "لعمر " + age + " سنوات، الجزء المناسب هو " +
+              "<a href=\"#part-" + part + "\">الجزء " + partNames[part] + "</a> — اضغط اسمه للانتقال إليه وتحميله.";
+            document.querySelectorAll(".book").forEach(function (card) {
+              card.classList.toggle("highlight", card.id === "part-" + part);
+            });
+            var target = document.getElementById("part-" + part);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
