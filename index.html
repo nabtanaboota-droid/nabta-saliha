@@ -222,6 +222,29 @@
       .book-actions .btn { flex: 1; padding: 10px 12px; min-height: 44px; font-size: .94rem; }
       .read-link { font-weight: 800; font-size: .9rem; white-space: nowrap; }
       .dl-note { margin-top: 24px; color: var(--ink-soft); font-size: .98rem; background: var(--surface); border: 1px dashed var(--gold); border-radius: 14px; padding: 14px 18px; }
+
+      /* ---------- Download whole series ---------- */
+      button.btn { font-family: inherit; cursor: pointer; border: none; }
+      .btn.is-busy { opacity: .6; pointer-events: none; }
+      .btn svg { flex: none; }
+      .dl-all-status { font-size: .93rem; font-weight: 700; line-height: 1.7; min-height: 1.6em; margin: 0; }
+      .hero .dl-all-status { color: #f5e3ac; margin: -12px 0 18px; max-width: 36em; }
+      .series-dl {
+        background: var(--green-deep);
+        background-image: var(--star), linear-gradient(160deg, var(--green-deep-2), var(--green-deep) 60%);
+        color: #f2efdd; border: 1px solid rgba(217, 169, 44, .45); border-radius: var(--radius);
+        padding: 24px 26px; margin-bottom: 26px; box-shadow: var(--shadow-sm);
+        display: flex; align-items: center; gap: 18px 22px; flex-wrap: wrap;
+      }
+      .series-dl .txt { flex: 1 1 300px; }
+      .series-dl h3 { margin: 0 0 4px; font-size: 1.5rem; color: #fdf6da; }
+      .series-dl p { margin: 0; color: #cfd8bd; font-size: .97rem; }
+      .series-dl .dl-all-status { flex-basis: 100%; color: #f5e3ac; }
+      .series-dl .dl-all-status:empty { display: none; }
+      @media (max-width: 560px) {
+        .series-dl { padding: 20px 18px; }
+        .series-dl .btn { width: 100%; }
+      }
       @media (max-width: 480px) {
         .book-cover { flex-basis: 102px; }
         .book-age { font-size: .68rem; padding: 2px 8px; top: 7px; inset-inline-start: 7px; }
@@ -347,9 +370,13 @@
               اليومية ربع ساعة من المتعة والحب والاحتضان.
             </p>
             <div class="hero-ctas">
-              <a class="btn btn-gold" href="#books">تصفّح الأجزاء السبعة وحمّلها</a>
-              <a class="btn btn-outline-light" href="#finder-box">ما الجزء المناسب لطفلك؟</a>
+              <button type="button" class="btn btn-gold" data-download-all>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+                حمّل السلسلة كاملة بضغطة واحدة
+              </button>
+              <a class="btn btn-outline-light" href="#books">تصفّح الأجزاء منفردة</a>
             </div>
+            <p class="dl-all-status" aria-live="polite"></p>
             <div class="stats" aria-label="السلسلة في أرقام">
               <div class="stat"><b>٧</b><span>أجزاء كاملة</span></div>
               <div class="stat"><b>٦٧٤</b><span>صفحة</span></div>
@@ -405,6 +432,17 @@
             <div class="rule"></div>
             <h2>الأجزاء السبعة — مرحلة الطفولة كاملة</h2>
             <p>جزء لكل عام، من الرابعة حتى العاشرة، بأغلفتها المعتمدة كما صدرت. كل جزء قائم بذاته لمن يبدأ من عمر طفله، ومتسلسل مع ما قبله لمن يسير مع السلسلة من أولها. التحميل مباشر من هذا الموقع: اضغط الزر فيبدأ تنزيل ملف الجزء كاملًا بصيغة PDF.</p>
+          </div>
+          <div class="series-dl">
+            <div class="txt">
+              <h3>السلسلة كاملة… بضغطة واحدة</h3>
+              <p>بدل تحميل كل جزء على حدة: اضغط الزر فيبدأ تنزيل الأجزاء السبعة كلها تباعًا — ٧ ملفات PDF، ٦٧٤ صفحة، ٢٢٦ درسًا. إن طلب متصفحك إذنًا بتنزيل ملفات متعددة، اسمح له ليكتمل التنزيل.</p>
+            </div>
+            <button type="button" class="btn btn-gold" data-download-all>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+              تحميل الأجزاء السبعة كلها
+            </button>
+            <p class="dl-all-status" aria-live="polite"></p>
           </div>
           <div id="stagesRoot"></div>
           <p class="dl-note">
@@ -572,7 +610,7 @@
           </details>
           <details class="faq">
             <summary>كيف أحمّل الملفات؟</summary>
-            <div class="a">من أزرار «تحميل الجزء» في قسم الأجزاء أعلاه: اضغط زر الجزء المناسب لعمر طفلك فيبدأ تنزيل ملف الـ PDF كاملًا مباشرة من هذا الموقع إلى جهازك، وبجواره رابط «قراءة مباشرة» لتصفح الجزء دون تنزيل. كرر ذلك مع كل جزء تريده.</div>
+            <div class="a">طريقتان: إما زر «تحميل السلسلة كاملة بضغطة واحدة» في أعلى الصفحة وفي قسم الأجزاء، فيبدأ تنزيل الأجزاء السبعة كلها تباعًا دفعة واحدة (إن طلب المتصفح إذنًا بتنزيل ملفات متعددة فاسمح له)، وإما أزرار «تحميل الجزء» في قسم الأجزاء لتحميل كل جزء منفردًا بحسب عمر طفلك، وبجوار كل جزء رابط «قراءة مباشرة» لتصفحه دون تنزيل. كل التنزيلات مباشرة من هذا الموقع إلى جهازك بصيغة PDF.</div>
           </details>
           <details class="faq">
             <summary>هل يجوز لي طباعتها أو إعادة نشرها؟</summary>
@@ -599,7 +637,12 @@
           <span class="logo-tile" style="display:inline-block; border-radius:20px; padding:5px; margin-bottom:16px;"><img src="assets/logo.jpg" alt="" width="92" height="92" style="border-radius:15px;" /></span>
           <h2 style="font-size: clamp(1.95rem, 4vw, 2.7rem); margin: 0 0 6px;">﴿كَشَجَرَةٍ طَيِّبَةٍ أَصْلُهَا ثَابِتٌ وَفَرْعُهَا فِي السَّمَاءِ﴾</h2>
           <p style="max-width: 42em; margin: 0 auto 24px;">كل جلسة تجلسها مع طفلك غرسة تُسقى بالإيمان وتُثمر خلقًا وعلمًا. حمّل الجزء المناسب لعمر طفلك وابدأ الغرس اليوم، وشارك السلسلة مع أهلك وأصدقائك ومعلمي أبنائك — فمن نشرها أو علّمها فله الأجر والثواب الكامل.</p>
-          <a class="btn btn-gold" href="#books">تحميل الأجزاء السبعة</a>
+          <button type="button" class="btn btn-gold" data-download-all>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+            تحميل السلسلة كاملة بضغطة واحدة
+          </button>
+          <p class="dl-all-status" aria-live="polite" style="color:#f5e3ac; margin: 14px auto 0;"></p>
+          <p style="margin: 10px auto 0;"><a href="#books" style="color:#f0dfae; font-weight:700;">أو تصفّح كل جزء على حدة وحمّله منفردًا</a></p>
         </div>
       </section>
     </main>
@@ -838,6 +881,51 @@
       trackEvent("pageview", "home");
       document.querySelectorAll("[data-download]").forEach(function (a) {
         a.addEventListener("click", function () { trackEvent("download", a.getAttribute("data-download")); });
+      });
+
+      /* ----- تحميل السلسلة كاملة بضغطة واحدة -----
+         يبدأ تنزيل ملفات الأجزاء السبعة تباعًا (ملف PDF لكل جزء)
+         بفاصل زمني قصير بين كل ملف والذي يليه، مع رسالة تقدّم
+         تظهر بجوار كل زر. تُبنى القائمة من PARTS نفسها، فأي جزء
+         يُضاف مستقبلًا يدخل في التحميل الكامل تلقائيًا. */
+      var dlAllBusy = false;
+      function downloadAllParts() {
+        if (dlAllBusy) return;
+        var parts = publishedParts();
+        if (!parts.length) return;
+        dlAllBusy = true;
+        trackEvent("download", "series-all");
+        var btns = document.querySelectorAll("[data-download-all]");
+        var statuses = document.querySelectorAll(".dl-all-status");
+        function setStatus(msg) {
+          statuses.forEach(function (s) { s.textContent = msg; });
+        }
+        btns.forEach(function (b) { b.classList.add("is-busy"); b.setAttribute("aria-disabled", "true"); });
+        var i = 0;
+        function finish() {
+          dlAllBusy = false;
+          btns.forEach(function (b) { b.classList.remove("is-busy"); b.removeAttribute("aria-disabled"); });
+          setStatus("بدأ تنزيل الأجزاء السبعة كلها — تجد ملفاتها في مجلد التنزيلات بجهازك. إن لم يبدأ تنزيل أحدها، اسمح للمتصفح بتنزيل ملفات متعددة لهذا الموقع ثم أعد الضغط على الزر.");
+        }
+        function next() {
+          if (i >= parts.length) { finish(); return; }
+          var p = parts[i];
+          setStatus("جارٍ تنزيل الجزء " + p.ordinal + " (" + arabicNum(i + 1) + " من " + arabicNum(parts.length) + ")…");
+          var a = document.createElement("a");
+          a.href = "assets/part-" + p.n + ".pdf";
+          a.download = p.file;
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          trackEvent("download", "part-" + p.n);
+          document.body.removeChild(a);
+          i++;
+          setTimeout(next, 1400);
+        }
+        next();
+      }
+      document.querySelectorAll("[data-download-all]").forEach(function (b) {
+        b.addEventListener("click", downloadAllParts);
       });
     </script>
   </body>
