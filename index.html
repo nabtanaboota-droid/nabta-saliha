@@ -162,7 +162,7 @@
       /* ---------- Journey ---------- */
       .journey { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
       @media (max-width: 980px) { .journey { grid-template-columns: repeat(4, 1fr); } }
-      @media (max-width: 560px) { .journey { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 560px) { .journey { grid-template-columns: repeat(3, 1fr); gap: 10px; } .jstep b { font-size: .82rem; } .jstep span { font-size: .74rem; } }
       .jstep { text-decoration: none; color: var(--ink); text-align: center; }
       .jstep img { border-radius: 14px; border: 3px solid var(--surface); box-shadow: var(--shadow-sm); aspect-ratio: 800 / 1131; object-fit: cover; width: 100%; transition: transform .18s ease; }
       .jstep:hover img { transform: translateY(-5px); }
@@ -186,36 +186,52 @@
       .finder-result { margin-top: 18px; font-size: 1.05rem; min-height: 1.8em; }
       .finder-result a { font-weight: 800; }
 
-      /* ---------- Books ---------- */
-      .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(308px, 1fr)); gap: 24px; }
+            /* ---------- Books ---------- */
+      .stage-block + .stage-block { margin-top: 46px; }
+      .stage-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+      .stage-tag { background: var(--green-deep); color: #fdf6da; font-weight: 900; border-radius: 999px; padding: 5px 18px; font-size: .95rem; }
+      @media (prefers-color-scheme: dark) { .stage-tag { background: var(--green-bright); color: #0a2417; } }
+      .stage-ages { color: var(--ink-soft); font-weight: 700; font-size: .97rem; }
+      .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(435px, 1fr)); gap: 18px; }
+      @media (max-width: 560px) { .books { grid-template-columns: 1fr; } }
       .book {
-        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-        overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        overflow: hidden; display: flex; box-shadow: var(--shadow-sm);
         transition: outline-color .2s ease, transform .18s ease;
       }
-      .book:hover { transform: translateY(-4px); }
+      .book:hover { transform: translateY(-3px); }
       .book.highlight { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
-      .book-cover { position: relative; }
-      .book-cover img { width: 100%; aspect-ratio: 800 / 1131; object-fit: cover; }
+      .book-cover { position: relative; flex: 0 0 148px; }
+      .book-cover img { width: 100%; height: 100%; aspect-ratio: 800 / 1131; object-fit: cover; }
       .book-age {
-        position: absolute; top: 12px; inset-inline-start: 12px;
-        color: #fff; font-weight: 900; font-size: .9rem; padding: 4px 14px; border-radius: 999px;
+        position: absolute; top: 10px; inset-inline-start: 10px;
+        color: #fff; font-weight: 900; font-size: .78rem; padding: 3px 11px; border-radius: 999px;
         box-shadow: 0 4px 12px rgba(0,0,0,.3); border: 1.5px solid rgba(255,255,255,.55);
       }
-      .book-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-      .book-body h3 { margin: 0; font-size: 1.42rem; line-height: 1.45; }
+      .book-body { padding: 15px 17px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+      .book-body h3 { margin: 0; font-size: 1.2rem; line-height: 1.45; }
       .book-body h3 .sub { color: var(--gold); }
-      .book-body p { margin: 0; color: var(--ink-soft); font-size: .99rem; }
-      .inside { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 6px; font-size: .95rem; }
+      .book-body p { margin: 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.7; }
+      .inside { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: .89rem; }
       .inside li { display: flex; gap: 8px; align-items: baseline; }
-      .inside li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--gold-bright); transform: rotate(45deg); flex: none; position: relative; top: -1px; }
+      .inside li::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--gold-bright); transform: rotate(45deg); flex: none; position: relative; top: -1px; }
       .inside b { color: var(--green); white-space: nowrap; }
-      .book-meta { display: flex; gap: 8px; flex-wrap: wrap; }
-      .chip { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 700; color: var(--ink-soft); }
-      .book-actions { margin-top: auto; display: flex; gap: 10px; align-items: center; }
-      .book-actions .btn { flex: 1; padding-inline: 10px; }
-      .read-link { font-weight: 800; font-size: .95rem; white-space: nowrap; }
+      .book-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+      .chip { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 11px; font-size: .8rem; font-weight: 700; color: var(--ink-soft); }
+      .book-actions { margin-top: auto; padding-top: 8px; display: flex; gap: 10px; align-items: center; }
+      .book-actions .btn { flex: 1; padding: 10px 12px; min-height: 44px; font-size: .94rem; }
+      .read-link { font-weight: 800; font-size: .9rem; white-space: nowrap; }
       .dl-note { margin-top: 24px; color: var(--ink-soft); font-size: .98rem; background: var(--surface); border: 1px dashed var(--gold); border-radius: 14px; padding: 14px 18px; }
+      @media (max-width: 480px) {
+        .book-cover { flex-basis: 102px; }
+        .book-age { font-size: .68rem; padding: 2px 8px; top: 7px; inset-inline-start: 7px; }
+        .book-body { padding: 12px 13px 13px; gap: 7px; }
+        .book-body h3 { font-size: 1.05rem; }
+        .book-body p { font-size: .88rem; }
+        .inside { font-size: .85rem; }
+        .book-actions .btn { font-size: .88rem; padding: 9px 8px; }
+        .read-link { font-size: .85rem; }
+      }
 
       /* ---------- Axes ---------- */
       .axes { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
@@ -277,6 +293,18 @@
       footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
       footer .fine { border-top: 1px solid rgba(255,255,255,.18); margin-top: 28px; padding-top: 16px; font-size: .92rem; color: #b9c4ac; text-align: center; }
       .foot-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+      @media (max-width: 640px) {
+        body { font-size: 16px; }
+        section { padding: 40px 0; }
+        .hero { padding: 36px 0 44px; }
+        .hero-grid { gap: 30px; }
+        .hero-brand { gap: 12px; }
+        .hero-brand .logo-tile img { width: 74px; height: 74px; }
+        .hero h1 { font-size: 2.15rem; }
+        .hero-chip { inset-inline-start: 10px; font-size: .88rem; padding: 8px 13px; }
+        .sec-head { margin-bottom: 24px; }
+        .finder { padding: 20px 16px; }
+      }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover, .book:hover, .jstep:hover img { transform: none; } }
     </style>
   </head>
@@ -346,15 +374,7 @@
             <h2>رحلة النبتة… من البذرة إلى الشجرة الطيبة</h2>
             <p>كل جزء محطة في نموّ طفلك: يبدأ بذرةَ نورٍ في الرابعة، ويختم شجرةً طيبةً مباركة في العاشرة. اضغط أي غلاف للانتقال إلى جزئه.</p>
           </div>
-          <div class="journey">
-            <a class="jstep" href="#part-1"><img src="assets/cover-1.jpg" alt="غلاف الجزء الأول: بذرة النور ونبتة الفطرة" width="800" height="1131" loading="lazy" /><b>بذرة النور ونبتة الفطرة</b><span>الجزء الأول • ٤ سنوات</span></a>
-            <a class="jstep" href="#part-2"><img src="assets/cover-2.jpg" alt="غلاف الجزء الثاني: جذور راسخة في الإيمان" width="800" height="1131" loading="lazy" /><b>جذور راسخة في الإيمان</b><span>الجزء الثاني • ٥ سنوات</span></a>
-            <a class="jstep" href="#part-3"><img src="assets/cover-3.jpg" alt="غلاف الجزء الثالث: ساق قوية بالأخلاق" width="800" height="1131" loading="lazy" /><b>ساق قوية بالأخلاق</b><span>الجزء الثالث • ٦ سنوات</span></a>
-            <a class="jstep" href="#part-4"><img src="assets/cover-4.jpg" alt="غلاف الجزء الرابع: فروع باسقة بالعبادة" width="800" height="1131" loading="lazy" /><b>فروع باسقة بالعبادة</b><span>الجزء الرابع • ٧ سنوات</span></a>
-            <a class="jstep" href="#part-5"><img src="assets/cover-5.jpg" alt="غلاف الجزء الخامس: أوراق وارفة بالعلم" width="800" height="1131" loading="lazy" /><b>أوراق وارفة بالعلم</b><span>الجزء الخامس • ٨ سنوات</span></a>
-            <a class="jstep" href="#part-6"><img src="assets/cover-6.jpg" alt="غلاف الجزء السادس: ثمار يانعة بالقدوة" width="800" height="1131" loading="lazy" /><b>ثمار يانعة بالقدوة</b><span>الجزء السادس • ٩ سنوات</span></a>
-            <a class="jstep" href="#part-7"><img src="assets/cover-7.jpg" alt="غلاف الجزء السابع: شجرة طيبة ومباركة" width="800" height="1131" loading="lazy" /><b>شجرة طيبة ومباركة</b><span>الجزء السابع • ١٠ سنوات</span></a>
-          </div>
+          <div class="journey" id="journeyGrid"></div>
         </div>
       </section>
 
@@ -386,154 +406,7 @@
             <h2>الأجزاء السبعة — مرحلة الطفولة كاملة</h2>
             <p>جزء لكل عام، من الرابعة حتى العاشرة، بأغلفتها المعتمدة كما صدرت. كل جزء قائم بذاته لمن يبدأ من عمر طفله، ومتسلسل مع ما قبله لمن يسير مع السلسلة من أولها. التحميل مباشر من هذا الموقع: اضغط الزر فيبدأ تنزيل ملف الجزء كاملًا بصيغة PDF.</p>
           </div>
-          <div class="books">
-            <article class="book" id="part-1">
-              <div class="book-cover">
-                <img src="assets/cover-1.jpg" alt="غلاف الجزء الأول من سلسلة نبتة صالحة: طفل وطفلة يسقيان نبتة صغيرة في حديقة البيت" width="800" height="1131" loading="lazy" />
-                <span class="book-age" style="background:#3f7d3a;">عمر ٤ سنوات</span>
-              </div>
-              <div class="book-body">
-                <h3>الجزء الأول: <span class="sub">بذرة النور ونبتة الفطرة</span></h3>
-                <p>حجر الأساس: يغرس محبة الله ورسوله ﷺ والعادات الفطرية السليمة بالقصة المتصلة والحوار واللعب الحسي، دون إثقال نظري على عقل الصغير.</p>
-                <ul class="inside">
-                  <li><b>في القرآن:</b><span>الفاتحة، الإخلاص، المعوذتان، الكوثر، وأوائل سورة العلق</span></li>
-                  <li><b>من الأنبياء:</b><span>آدم ونوح وإبراهيم عليهم السلام</span></li>
-                  <li><b>ويمتاز بـ:</b><span>أول وضوء وصلاة بجوار أبيه وأمه، وتربية وقائية: جسدي أمانة واللمسة الآمنة ودائرة الأمان الأسري</span></li>
-                </ul>
-                <div class="book-meta"><span class="chip">٧٥ صفحة</span><span class="chip">٣٤ درسًا</span><span class="chip">١٠ محاور</span></div>
-                <div class="book-actions">
-                  <a class="btn btn-primary" href="assets/part-1.pdf" download="نبتة صالحة - الجزء الأول - 4 سنوات.pdf">تحميل الجزء الأول</a>
-                  <a class="read-link" href="assets/part-1.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="book" id="part-2">
-              <div class="book-cover">
-                <img src="assets/cover-2.jpg" alt="غلاف الجزء الثاني من سلسلة نبتة صالحة: طفل وطفلة يسقيان شتلة خضراء تظهر جذورها الذهبية في التربة، وخلفهما الكعبة وقبة الصخرة" width="800" height="1131" loading="lazy" />
-                <span class="book-age" style="background:#1e7a4f;">عمر ٥ سنوات</span>
-              </div>
-              <div class="book-body">
-                <h3>الجزء الثاني: <span class="sub">جذور راسخة في الإيمان</span></h3>
-                <p>تتعمق الجذور: شتلة خضراء فتية يسقيها الطفلان معًا وتظهر جذورها الذهبية راسخة في التربة، في فناء الأسرة وقت الشروق مع طيف الكعبة المشرفة في الأفق.</p>
-                <ul class="inside">
-                  <li><b>في القرآن:</b><span>العصر، النصر، قريش، الفيل، والماعون</span></li>
-                  <li><b>من الأنبياء:</b><span>هود وصالح وإسماعيل عليهم السلام — زمزم وبناء الكعبة</span></li>
-                  <li><b>من السيرة:</b><span>شباب الصادق الأمين ﷺ وحلف الفضول وحكمة وضع الحجر الأسود</span></li>
-                </ul>
-                <div class="book-meta"><span class="chip">٧٢ صفحة</span><span class="chip">٣٢ درسًا</span><span class="chip">١٠ محاور</span></div>
-                <div class="book-actions">
-                  <a class="btn btn-primary" href="assets/part-2.pdf" download="نبتة صالحة - الجزء الثاني - 5 سنوات.pdf">تحميل الجزء الثاني</a>
-                  <a class="read-link" href="assets/part-2.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="book" id="part-3">
-              <div class="book-cover">
-                <img src="assets/cover-3.jpg" alt="غلاف الجزء الثالث من سلسلة نبتة صالحة: طفل وطفلة بملابس المدرسة يقفان بجوار شجرة فتية قوية الساق في فناء مدرسة" width="800" height="1131" loading="lazy" />
-                <span class="book-age" style="background:#2b6cb0;">عمر ٦ سنوات</span>
-              </div>
-              <div class="book-body">
-                <h3>الجزء الثالث: <span class="sub">ساق قوية بالأخلاق</span></h3>
-                <p>مع دخول المدرسة يشتد عود النبتة: شجرة فتية قوية الساق وسط فناء المدرسة المشرق، ومحضن جديد لبناء الصداقة والأخلاق مع الأقران والطيور.</p>
-                <ul class="inside">
-                  <li><b>في القرآن:</b><span>الضحى، الشرح، والهمزة بتدبر يناسب العمر</span></li>
-                  <li><b>من الأنبياء:</b><span>يوسف عليه السلام بأحداثه المتسلسلة، وأيوب عليه السلام ولوحة الصبر والشفاء</span></li>
-                  <li><b>من السيرة:</b><span>الهجرة الأولى، وآداب المدرسة والصداقة</span></li>
-                </ul>
-                <div class="book-meta"><span class="chip">٩٤ صفحة</span><span class="chip">٣٢ درسًا</span><span class="chip">١٠ محاور</span></div>
-                <div class="book-actions">
-                  <a class="btn btn-primary" href="assets/part-3.pdf" download="نبتة صالحة - الجزء الثالث - 6 سنوات.pdf">تحميل الجزء الثالث</a>
-                  <a class="read-link" href="assets/part-3.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="book" id="part-4">
-              <div class="book-cover">
-                <img src="assets/cover-4.jpg" alt="غلاف الجزء الرابع من سلسلة نبتة صالحة: طفلة بإسدال صلاة طفولي وطفل يقفان على سجادتي صلاة في شرفة تطل على حديقة ومئذنة" width="800" height="1131" loading="lazy" />
-                <span class="book-age" style="background:#c2621b;">عمر ٧ سنوات</span>
-              </div>
-              <div class="book-body">
-                <h3>الجزء الرابع: <span class="sub">فروع باسقة بالعبادة</span></h3>
-                <p>سنّ التمييز وبداية الأمر بالصلاة: يقف الطفلان على سجادتي الصلاة في الشرفة الصباحية المطلة على الحديقة والمئذنة، وتبدأ الطفلة إسدال الصلاة الطفولي المبهج.</p>
-                <ul class="inside">
-                  <li><b>في القرآن:</b><span>سور كاملة: الأعلى، الغاشية، الفجر، البلد، الشمس، الليل، والبينة</span></li>
-                  <li><b>من السيرة:</b><span>رحلة الطائف ورحمة النبي ﷺ العظمى</span></li>
-                  <li><b>ويمتاز بـ:</b><span>فقه الصلاة والعبادات خطوة بخطوة في السن التي يُؤمر فيها الصغير بالصلاة</span></li>
-                </ul>
-                <div class="book-meta"><span class="chip">٩٥ صفحة</span><span class="chip">١٠ محاور</span><span class="chip">فقه الصلاة</span></div>
-                <div class="book-actions">
-                  <a class="btn btn-primary" href="assets/part-4.pdf" download="نبتة صالحة - الجزء الرابع - 7 سنوات.pdf">تحميل الجزء الرابع</a>
-                  <a class="read-link" href="assets/part-4.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="book" id="part-5">
-              <div class="book-cover">
-                <img src="assets/cover-5.jpg" alt="غلاف الجزء الخامس من سلسلة نبتة صالحة: طفلة بحجاب طفولي لطيف وطفل يدرسان بالمكبرة والمصحف على طاولة تحت شجرة عظيمة وارفة الأوراق" width="800" height="1131" loading="lazy" />
-                <span class="book-age" style="background:#0e6655;">عمر ٨ سنوات</span>
-              </div>
-              <div class="book-body">
-                <h3>الجزء الخامس: <span class="sub">أوراق وارفة بالعلم</span></h3>
-                <p>حديقة المكتبة العلمية الإسلامية: شجرة عظيمة كثيفة الأوراق الوارفة، وتحت ظلها طاولة التفكر عليها المصحف والعدسة المكبرة والإسطرلاب — علمٌ يُتدبَّر ويُبحَث.</p>
-                <ul class="inside">
-                  <li><b>في القرآن:</b><span>تدبر مقاطع جزء عمّ: النبأ بدلائل القدرة الكونية، النازعات، والطارق</span></li>
-                  <li><b>من القدوات:</b><span>قدوات الصحابة، وقصة أنس رضي الله عنه مع الأمانة</span></li>
-                  <li><b>ويمتاز بـ:</b><span>مساحة أوسع للحوار وأسئلة الطفل، وتنمية حب البحث والاكتشاف</span></li>
-                </ul>
-                <div class="book-meta"><span class="chip">١١٢ صفحة</span><span class="chip">١٠ محاور</span><span class="chip">تدبر جزء عمّ</span></div>
-                <div class="book-actions">
-                  <a class="btn btn-primary" href="assets/part-5.pdf" download="نبتة صالحة - الجزء الخامس - 8 سنوات.pdf">تحميل الجزء الخامس</a>
-                  <a class="read-link" href="assets/part-5.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="book" id="part-6">
-              <div class="book-cover">
-                <img src="assets/cover-6.jpg" alt="غلاف الجزء السادس من سلسلة نبتة صالحة: طفل وطفلة يقطفان ثمرة ذهبية مضيئة من شجرة مثمرة، وبجوارهما ميزان العدل وقبة الصخرة" width="800" height="1131" loading="lazy" />
-                <span class="book-age" style="background:#6b3fa0;">عمر ٩ سنوات</span>
-              </div>
-              <div class="book-body">
-                <h3>الجزء السادس: <span class="sub">ثمار يانعة بالقدوة</span></h3>
-                <p>بستان القيم والقدوة: شجرة مثمرة يقطف منها الطفلان معًا ثمرة ذهبية مضيئة، وميزان العدل الذهبي على اليسار وقبة الصخرة المشرفة في الأفق.</p>
-                <ul class="inside">
-                  <li><b>في القرآن:</b><span>مقاطع وآيات محورية من سور جزء تبارك: الملك، القلم، المعارج، نوح، المزمل، والإنسان</span></li>
-                  <li><b>من القيم:</b><span>شرف العلم وعظمة الخلق النبوي في سورة القلم، ودستور المصلّين في المعارج</span></li>
-                  <li><b>ويمتاز بـ:</b><span>الانتقال من التلقّي إلى القدوة والمشاركة وتحمل المسؤولية</span></li>
-                </ul>
-                <div class="book-meta"><span class="chip">١١٤ صفحة</span><span class="chip">١٠ محاور</span><span class="chip">جزء تبارك</span></div>
-                <div class="book-actions">
-                  <a class="btn btn-primary" href="assets/part-6.pdf" download="نبتة صالحة - الجزء السادس - 9 سنوات.pdf">تحميل الجزء السادس</a>
-                  <a class="read-link" href="assets/part-6.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="book" id="part-7">
-              <div class="book-cover">
-                <img src="assets/cover-7.jpg" alt="غلاف الجزء السابع من سلسلة نبتة صالحة: طفلة تحمل المصحف وطفل يحمل وثيقة تخرجه أمام شجرة طيبة مباركة مكتملة الثمار وقبة الصخرة" width="800" height="1131" loading="lazy" />
-                <span class="book-age" style="background:#14532d;">عمر ١٠ سنوات</span>
-              </div>
-              <div class="book-body">
-                <h3>الجزء السابع: <span class="sub">شجرة طيبة ومباركة</span></h3>
-                <p>ختام مرحلة الطفولة في حديقة التخرج المشرقة: شجرة طيبة مباركة مكتملة الثمار تعانق السماء، والطفلة تحمل المصحف والطفل يحمل وثيقة تخرجه بفخر.</p>
-                <ul class="inside">
-                  <li><b>في القرآن:</b><span>مقاطع جزء «قد سمع»: الحشر، الصف، الجمعة، المنافقون، التغابن، والمجادلة، مع خواتيم سورة البقرة</span></li>
-                  <li><b>من القيم:</b><span>مطابقة القول للعمل، وصدق الباطن، والإيمان بالقدر</span></li>
-                  <li><b>ويمتاز بـ:</b><span>حصاد سبع سنوات من الغرس، واستعداد واثق لمرحلة المراهقة</span></li>
-                </ul>
-                <div class="book-meta"><span class="chip">١١٢ صفحة</span><span class="chip">١٠ محاور</span><span class="chip">ختام مرحلة الطفولة</span></div>
-                <div class="book-actions">
-                  <a class="btn btn-primary" href="assets/part-7.pdf" download="نبتة صالحة - الجزء السابع - 10 سنوات.pdf">تحميل الجزء السابع</a>
-                  <a class="read-link" href="assets/part-7.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>
-                </div>
-              </div>
-            </article>
-          </div>
+          <div id="stagesRoot"></div>
           <p class="dl-note">
             جميع الملفات بصيغة PDF وبنسختها الأصلية المعتمدة دون أي تعديل، ومجموع صفحاتها ٦٧٤ صفحة.
             يمكنك قراءتها على الجهاز مباشرة أو طباعتها كاملة أو درسًا درسًا — وشارك الموقع مع من تحب، فالنشر نفسه صدقة جارية.
@@ -756,14 +629,176 @@
       </div>
     </footer>
 
-    <script>
+        <script>
+      /* ============================================================
+         بيانات السلسلة — نقطة التعديل الوحيدة في الموقع
+         • لإضافة جزء جديد: أضف عنصرًا في PARTS بنفس البنية، وستظهر
+           بطاقته وغلافه في «رحلة النبتة» تلقائيًا.
+         • لإضافة مرحلة المراهقة عند اكتمالها: غيّر حالة مرحلة teen
+           في STAGES إلى "published" وأضف أجزاءها في PARTS بحقل
+           stage: "teen"، فتظهر مرحلتها وبطاقاتها في قسم الأجزاء
+           تلقائيًا دون أي تعديل آخر في الصفحة.
+         ============================================================ */
+      var STAGES = [
+        { id: "childhood", label: "المرحلة الأولى", name: "مرحلة الطفولة", ages: "من ٤ إلى ١٠ سنوات", status: "published" },
+        { id: "teen", label: "المرحلة الثانية", name: "مرحلة المراهقة واليافعين", ages: "من ١١ إلى ١٨ سنة", status: "soon" }
+      ];
+      var PARTS = [
+        {
+          stage: "childhood", n: 1, ordinal: "الأول", title: "بذرة النور ونبتة الفطرة",
+          age: "٤", color: "#3f7d3a",
+          coverAlt: "غلاف الجزء الأول من سلسلة نبتة صالحة: طفل وطفلة يسقيان نبتة صغيرة في حديقة البيت",
+          desc: "حجر الأساس: يغرس محبة الله ورسوله ﷺ والعادات الفطرية السليمة بالقصة المتصلة والحوار واللعب الحسي، دون إثقال نظري على عقل الصغير.",
+          inside: [
+            ["في القرآن:", "الفاتحة، الإخلاص، المعوذتان، الكوثر، وأوائل سورة العلق"],
+            ["من الأنبياء:", "آدم ونوح وإبراهيم عليهم السلام"],
+            ["ويمتاز بـ:", "أول وضوء وصلاة بجوار أبيه وأمه، وتربية وقائية: جسدي أمانة واللمسة الآمنة ودائرة الأمان الأسري"]
+          ],
+          chips: ["٧٥ صفحة", "٣٤ درسًا", "١٠ محاور"],
+          file: "نبتة صالحة - الجزء الأول - 4 سنوات.pdf"
+        },
+        {
+          stage: "childhood", n: 2, ordinal: "الثاني", title: "جذور راسخة في الإيمان",
+          age: "٥", color: "#1e7a4f",
+          coverAlt: "غلاف الجزء الثاني من سلسلة نبتة صالحة: طفل وطفلة يسقيان شتلة خضراء تظهر جذورها الذهبية في التربة، وخلفهما الكعبة وقبة الصخرة",
+          desc: "تتعمق الجذور: شتلة خضراء فتية يسقيها الطفلان معًا وتظهر جذورها الذهبية راسخة في التربة، في فناء الأسرة وقت الشروق مع طيف الكعبة المشرفة في الأفق.",
+          inside: [
+            ["في القرآن:", "العصر، النصر، قريش، الفيل، والماعون"],
+            ["من الأنبياء:", "هود وصالح وإسماعيل عليهم السلام — زمزم وبناء الكعبة"],
+            ["من السيرة:", "شباب الصادق الأمين ﷺ وحلف الفضول وحكمة وضع الحجر الأسود"]
+          ],
+          chips: ["٧٢ صفحة", "٣٢ درسًا", "١٠ محاور"],
+          file: "نبتة صالحة - الجزء الثاني - 5 سنوات.pdf"
+        },
+        {
+          stage: "childhood", n: 3, ordinal: "الثالث", title: "ساق قوية بالأخلاق",
+          age: "٦", color: "#2b6cb0",
+          coverAlt: "غلاف الجزء الثالث من سلسلة نبتة صالحة: طفل وطفلة بملابس المدرسة يقفان بجوار شجرة فتية قوية الساق في فناء مدرسة",
+          desc: "مع دخول المدرسة يشتد عود النبتة: شجرة فتية قوية الساق وسط فناء المدرسة المشرق، ومحضن جديد لبناء الصداقة والأخلاق مع الأقران والطيور.",
+          inside: [
+            ["في القرآن:", "الضحى، الشرح، والهمزة بتدبر يناسب العمر"],
+            ["من الأنبياء:", "يوسف عليه السلام بأحداثه المتسلسلة، وأيوب عليه السلام ولوحة الصبر والشفاء"],
+            ["من السيرة:", "الهجرة الأولى، وآداب المدرسة والصداقة"]
+          ],
+          chips: ["٩٤ صفحة", "٣٢ درسًا", "١٠ محاور"],
+          file: "نبتة صالحة - الجزء الثالث - 6 سنوات.pdf"
+        },
+        {
+          stage: "childhood", n: 4, ordinal: "الرابع", title: "فروع باسقة بالعبادة",
+          age: "٧", color: "#c2621b",
+          coverAlt: "غلاف الجزء الرابع من سلسلة نبتة صالحة: طفلة بإسدال صلاة طفولي وطفل يقفان على سجادتي صلاة في شرفة تطل على حديقة ومئذنة",
+          desc: "سنّ التمييز وبداية الأمر بالصلاة: يقف الطفلان على سجادتي الصلاة في الشرفة الصباحية المطلة على الحديقة والمئذنة، وتبدأ الطفلة إسدال الصلاة الطفولي المبهج.",
+          inside: [
+            ["في القرآن:", "سور كاملة: الأعلى، الغاشية، الفجر، البلد، الشمس، الليل، والبينة"],
+            ["من السيرة:", "رحلة الطائف ورحمة النبي ﷺ العظمى"],
+            ["ويمتاز بـ:", "فقه الصلاة والعبادات خطوة بخطوة في السن التي يُؤمر فيها الصغير بالصلاة"]
+          ],
+          chips: ["٩٥ صفحة", "١٠ محاور", "فقه الصلاة"],
+          file: "نبتة صالحة - الجزء الرابع - 7 سنوات.pdf"
+        },
+        {
+          stage: "childhood", n: 5, ordinal: "الخامس", title: "أوراق وارفة بالعلم",
+          age: "٨", color: "#0e6655",
+          coverAlt: "غلاف الجزء الخامس من سلسلة نبتة صالحة: طفلة بحجاب طفولي لطيف وطفل يدرسان بالمكبرة والمصحف على طاولة تحت شجرة عظيمة وارفة الأوراق",
+          desc: "حديقة المكتبة العلمية الإسلامية: شجرة عظيمة كثيفة الأوراق الوارفة، وتحت ظلها طاولة التفكر عليها المصحف والعدسة المكبرة والإسطرلاب — علمٌ يُتدبَّر ويُبحَث.",
+          inside: [
+            ["في القرآن:", "تدبر مقاطع جزء عمّ: النبأ بدلائل القدرة الكونية، النازعات، والطارق"],
+            ["من القدوات:", "قدوات الصحابة، وقصة أنس رضي الله عنه مع الأمانة"],
+            ["ويمتاز بـ:", "مساحة أوسع للحوار وأسئلة الطفل، وتنمية حب البحث والاكتشاف"]
+          ],
+          chips: ["١١٢ صفحة", "١٠ محاور", "تدبر جزء عمّ"],
+          file: "نبتة صالحة - الجزء الخامس - 8 سنوات.pdf"
+        },
+        {
+          stage: "childhood", n: 6, ordinal: "السادس", title: "ثمار يانعة بالقدوة",
+          age: "٩", color: "#6b3fa0",
+          coverAlt: "غلاف الجزء السادس من سلسلة نبتة صالحة: طفل وطفلة يقطفان ثمرة ذهبية مضيئة من شجرة مثمرة، وبجوارهما ميزان العدل وقبة الصخرة",
+          desc: "بستان القيم والقدوة: شجرة مثمرة يقطف منها الطفلان معًا ثمرة ذهبية مضيئة، وميزان العدل الذهبي على اليسار وقبة الصخرة المشرفة في الأفق.",
+          inside: [
+            ["في القرآن:", "مقاطع وآيات محورية من سور جزء تبارك: الملك، القلم، المعارج، نوح، المزمل، والإنسان"],
+            ["من القيم:", "شرف العلم وعظمة الخلق النبوي في سورة القلم، ودستور المصلّين في المعارج"],
+            ["ويمتاز بـ:", "الانتقال من التلقّي إلى القدوة والمشاركة وتحمل المسؤولية"]
+          ],
+          chips: ["١١٤ صفحة", "١٠ محاور", "جزء تبارك"],
+          file: "نبتة صالحة - الجزء السادس - 9 سنوات.pdf"
+        },
+        {
+          stage: "childhood", n: 7, ordinal: "السابع", title: "شجرة طيبة ومباركة",
+          age: "١٠", color: "#14532d",
+          coverAlt: "غلاف الجزء السابع من سلسلة نبتة صالحة: طفلة تحمل المصحف وطفل يحمل وثيقة تخرجه أمام شجرة طيبة مباركة مكتملة الثمار وقبة الصخرة",
+          desc: "ختام مرحلة الطفولة في حديقة التخرج المشرقة: شجرة طيبة مباركة مكتملة الثمار تعانق السماء، والطفلة تحمل المصحف والطفل يحمل وثيقة تخرجه بفخر.",
+          inside: [
+            ["في القرآن:", "مقاطع جزء «قد سمع»: الحشر، الصف، الجمعة، المنافقون، التغابن، والمجادلة، مع خواتيم سورة البقرة"],
+            ["من القيم:", "مطابقة القول للعمل، وصدق الباطن، والإيمان بالقدر"],
+            ["ويمتاز بـ:", "حصاد سبع سنوات من الغرس، واستعداد واثق لمرحلة المراهقة"]
+          ],
+          chips: ["١١٢ صفحة", "١٠ محاور", "ختام مرحلة الطفولة"],
+          file: "نبتة صالحة - الجزء السابع - 10 سنوات.pdf"
+        }
+      ];
+
+      function arabicNum(n) {
+        return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[Number(d)]; });
+      }
+      function publishedParts() {
+        var live = {};
+        STAGES.forEach(function (s) { if (s.status === "published") live[s.id] = true; });
+        return PARTS.filter(function (p) { return live[p.stage]; });
+      }
+
+      /* ----- رحلة النبتة: مصغّرات الأغلفة ----- */
+      (function renderJourney() {
+        var grid = document.getElementById("journeyGrid");
+        if (!grid) return;
+        grid.innerHTML = publishedParts().map(function (p) {
+          return '<a class="jstep" href="#part-' + p.n + '">' +
+            '<img src="assets/cover-' + p.n + '.jpg" alt="غلاف الجزء ' + p.ordinal + ': ' + p.title + '" width="800" height="1131" loading="lazy" />' +
+            '<b>' + p.title + '</b>' +
+            '<span>الجزء ' + p.ordinal + ' • ' + p.age + ' سنوات</span></a>';
+        }).join("");
+      })();
+
+      /* ----- بطاقات الأجزاء مجمّعة بحسب المرحلة ----- */
+      (function renderBooks() {
+        var root = document.getElementById("stagesRoot");
+        if (!root) return;
+        var html = "";
+        STAGES.forEach(function (stage) {
+          if (stage.status !== "published") return;
+          var parts = PARTS.filter(function (p) { return p.stage === stage.id; });
+          if (!parts.length) return;
+          html += '<div class="stage-block">' +
+            '<div class="stage-head"><span class="stage-tag">' + stage.label + ' — ' + stage.name + '</span>' +
+            '<span class="stage-ages">' + arabicNum(parts.length) + ' أجزاء • ' + stage.ages + ' • جزء لكل عام</span></div>' +
+            '<div class="books">';
+          parts.forEach(function (p) {
+            html += '<article class="book" id="part-' + p.n + '">' +
+              '<div class="book-cover">' +
+              '<img src="assets/cover-' + p.n + '.jpg" alt="' + p.coverAlt + '" width="800" height="1131" loading="lazy" />' +
+              '<span class="book-age" style="background:' + p.color + ';">عمر ' + p.age + ' سنوات</span></div>' +
+              '<div class="book-body">' +
+              '<h3>الجزء ' + p.ordinal + ': <span class="sub">' + p.title + '</span></h3>' +
+              '<p>' + p.desc + '</p>' +
+              '<ul class="inside">' + p.inside.map(function (row) {
+                return '<li><b>' + row[0] + '</b><span>' + row[1] + '</span></li>';
+              }).join("") + '</ul>' +
+              '<div class="book-meta">' + p.chips.map(function (c) {
+                return '<span class="chip">' + c + '</span>';
+              }).join("") + '</div>' +
+              '<div class="book-actions">' +
+              '<a class="btn btn-primary" href="assets/part-' + p.n + '.pdf" download="' + p.file + '" data-download="part-' + p.n + '">تحميل الجزء ' + p.ordinal + '</a>' +
+              '<a class="read-link" href="assets/part-' + p.n + '.pdf" target="_blank" rel="noopener">قراءة مباشرة</a>' +
+              '</div></div></article>';
+          });
+          html += '</div></div>';
+        });
+        root.innerHTML = html;
+      })();
+
+      /* ----- أداة «ما عمر طفلك؟» ----- */
       (function () {
-        var partNames = {
-          "1": "الأول: بذرة النور ونبتة الفطرة", "2": "الثاني: جذور راسخة في الإيمان",
-          "3": "الثالث: ساق قوية بالأخلاق", "4": "الرابع: فروع باسقة بالعبادة",
-          "5": "الخامس: أوراق وارفة بالعلم", "6": "السادس: ثمار يانعة بالقدوة",
-          "7": "السابع: شجرة طيبة ومباركة"
-        };
+        var partNames = {};
+        PARTS.forEach(function (p) { partNames[String(p.n)] = p.ordinal + ": " + p.title; });
         var result = document.getElementById("finderResult");
         var buttons = document.querySelectorAll(".age-btn");
         buttons.forEach(function (btn) {
@@ -783,6 +818,27 @@
           });
         });
       })();
+
+      /* ============================================================
+         أساس عدّ الزيارات والتحميلات — مُهيّأ من الآن
+         كل زيارة للصفحة وكل ضغطة على زر تحميل تولّد حدثًا هنا.
+         لبدء العدّ الفعلي وتقاريره الدورية يكفي وضع رابط خدمة
+         إحصاءات (مثل GoatCounter أو Umami) في ANALYTICS_ENDPOINT،
+         فتُرسل إليها الأحداث وتظهر الأعداد في لوحة الخدمة.
+         ============================================================ */
+      var ANALYTICS_ENDPOINT = "";
+      function trackEvent(name, detail) {
+        if (!ANALYTICS_ENDPOINT) return;
+        try {
+          var payload = JSON.stringify({ event: name, detail: detail || "", time: new Date().toISOString() });
+          if (navigator.sendBeacon) navigator.sendBeacon(ANALYTICS_ENDPOINT, payload);
+          else if (window.fetch) fetch(ANALYTICS_ENDPOINT, { method: "POST", body: payload, keepalive: true });
+        } catch (e) { /* التتبع اختياري ولا يعطّل التصفح أبدًا */ }
+      }
+      trackEvent("pageview", "home");
+      document.querySelectorAll("[data-download]").forEach(function (a) {
+        a.addEventListener("click", function () { trackEvent("download", a.getAttribute("data-download")); });
+      });
     </script>
   </body>
 </html>
