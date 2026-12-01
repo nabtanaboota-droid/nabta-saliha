@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nabtanaboota-droid.github.io/nabta-saliha/sitemap.xml
